@@ -1,0 +1,2460 @@
+@prefix : <http://witcher3.ontology/kg#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://witcher3.ontology/kg> a owl:Ontology ;
+    rdfs:label "Билды Ведьмак 3"@ru ;
+    dcterms:source <https://github.com/Panglot/witcher-remastered-calculator>,
+        <https://www.thewitcher.com/us/en/news/52041/see-whats-new-in-the-witcher-3-wild-hunt-remastered> ;
+    rdfs:comment "Молоков Федор Михайлович 466752"@ru,
+        "Основная выборка включает только факты, подтверждаемые файлами игры, извлечёнными из версии Remastered. Группы навыков из skillSets.js являются группировками интерфейса калькулятора, а не игровыми объектами; отвары, рецепты, отдельные предметы и составы комплектов здесь не моделируются."@ru,
+        "Цвет мутагена и допустимые цвета навыков представлены объектными свойствами hasColor, requiresMutagenColor и acceptsSkillColor, а не отдельными классами по цветам. Цвет и размер мутагена являются независимыми характеристиками. Классификации, дублирующие значения этих свойств, не используются."@ru ;
+    owl:versionInfo "Проверено 05.11.2026; данные Remastered 5.0/5.01",
+        "Расширение таксономии от 18.11.2026; существующие игровые экземпляры и значения сохранены."@ru .
+
+:MutagenSlot_01 a :MutagenSlot ;
+    rdfs:label "Слот мутагена 1"@ru ;
+    :groupNumber 1 ;
+    :sharesGroupWithSkillSlot :SkillSlot_01,
+        :SkillSlot_02,
+        :SkillSlot_03 ;
+    :slotNumber 1 ;
+    :unlockAtSkillPoints 2 .
+
+:MutagenSlot_02 a :MutagenSlot ;
+    rdfs:label "Слот мутагена 2"@ru ;
+    :groupNumber 2 ;
+    :sharesGroupWithSkillSlot :SkillSlot_04,
+        :SkillSlot_05,
+        :SkillSlot_06 ;
+    :slotNumber 2 ;
+    :unlockAtSkillPoints 9 .
+
+:MutagenSlot_03 a :MutagenSlot ;
+    rdfs:label "Слот мутагена 3"@ru ;
+    :groupNumber 3 ;
+    :sharesGroupWithSkillSlot :SkillSlot_07,
+        :SkillSlot_08,
+        :SkillSlot_09 ;
+    :slotNumber 3 ;
+    :unlockAtSkillPoints 16 .
+
+:MutagenSlot_04 a :MutagenSlot ;
+    rdfs:label "Слот мутагена 4"@ru ;
+    :groupNumber 4 ;
+    :sharesGroupWithSkillSlot :SkillSlot_10,
+        :SkillSlot_11,
+        :SkillSlot_12 ;
+    :slotNumber 4 ;
+    :unlockAtSkillPoints 28 .
+
+:MutationSystem_BloodAndWine a :MutationSystem ;
+    rdfs:label "Система мутаций «Кровь и Вино»"@ru ;
+    :containsMutation :Mutation_AdrenalineRush,
+        :Mutation_Bloodbath,
+        :Mutation_CatEyes,
+        :Mutation_ConductorsofMagic,
+        :Mutation_DeadlyCounter,
+        :Mutation_Euphoria,
+        :Mutation_MagicSensibilities,
+        :Mutation_Metamorphosis,
+        :Mutation_MutatedSkin,
+        :Mutation_PiercingCold,
+        :Mutation_SecondLife,
+        :Mutation_ToxicBlood ;
+    :hasUnlockMechanism :MutationSystem_StrengthenedSynapses .
+
+:SkillRank_1 a :SkillRank ;
+    rdfs:label "Первый ранг"@ru ;
+    :rankNumber 1 .
+
+:SkillRank_2 a :SkillRank ;
+    rdfs:label "Второй ранг"@ru ;
+    :rankNumber 2 .
+
+:SkillTreeSystem_Main a :SkillTreeSystem ;
+    rdfs:label "Система развития навыков"@ru ;
+    :hasSkillTree :SkillTree_Alchemy,
+        :SkillTree_Combat,
+        :SkillTree_General,
+        :SkillTree_Signs .
+
+:acceptsSkillColor a owl:ObjectProperty ;
+    rdfs:label "допускает цвет навыков"@ru ;
+    rdfs:comment "Цвет навыков, которые можно поместить в дополнительные слоты при активной мутации."@ru ;
+    rdfs:domain :Mutation ;
+    rdfs:range :Color .
+
+:appliesToArmorClass a owl:ObjectProperty ;
+    rdfs:label "действует на класс брони"@ru ;
+    rdfs:comment "Техника школы применяется к броне указанного класса (лёгкая, средняя или тяжёлая), независимо от названия комплекта."@ru ;
+    rdfs:domain :Skill ;
+    rdfs:range :ArmorClass .
+
+:bonusUnit a owl:DatatypeProperty ;
+    rdfs:label "единица бонуса"@ru ;
+    rdfs:comment "Единица измерения бонуса мутагена: проценты или очки живучести."@ru ;
+    rdfs:domain :Mutagen ;
+    rdfs:range xsd:string .
+
+:bonusValue a owl:DatatypeProperty ;
+    rdfs:label "величина бонуса"@ru ;
+    rdfs:comment "Базовая величина бонуса мутагена до дополнительных прибавок за навыки того же цвета."@ru ;
+    rdfs:domain :Mutagen ;
+    rdfs:range xsd:integer .
+
+:boostsStat a owl:ObjectProperty ;
+    rdfs:label "увеличивает характеристику"@ru ;
+    rdfs:comment "Пассивный бонус ветки или бонус мутагена, направленный на указанную характеристику."@ru ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :SkillTree :Mutagen ) ] ;
+    rdfs:range :Stat .
+
+:connectedToSkill a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "соединён с навыком"@ru ;
+    rdfs:comment "Двусторонняя связь дерева Общие: наличие одного из соединённых навыков открывает другой."@ru ;
+    rdfs:domain :Skill ;
+    rdfs:range :Skill .
+
+:containsMutation a owl:ObjectProperty ;
+    rdfs:label "содержит мутацию"@ru ;
+    rdfs:comment "Связывает систему мутаций с двенадцатью исследуемыми мутациями."@ru ;
+    rdfs:domain :MutationSystem ;
+    rdfs:range :Mutation .
+
+:effectText a owl:DatatypeProperty ;
+    rdfs:label "описание эффекта"@ru ;
+    rdfs:comment "Перевод описания игрового эффекта. Числа, пороги и различия между рангами перенесены из английского текста исходных данных."@ru ;
+    rdfs:domain _:n050c352edc2949ca8553fab5337c3a34b4 ;
+    rdfs:range xsd:string .
+
+:englishName a owl:DatatypeProperty ;
+    rdfs:label "английское название"@ru ;
+    rdfs:comment "Оригинальное английское название сущности из исходных игровых данных."@ru ;
+    rdfs:range xsd:string .
+
+:extraSlotsPerStage a owl:DatatypeProperty ;
+    rdfs:label "дополнительных слотов за этап"@ru ;
+    rdfs:comment "Количество дополнительных слотов способностей, открываемых каждым этапом."@ru ;
+    rdfs:domain :MutationSlotUnlockMechanism ;
+    rdfs:range xsd:integer .
+
+:gameId a owl:DatatypeProperty ;
+    rdfs:label "идентификатор игровых данных"@ru ;
+    rdfs:comment "Технический ID навыка, мутации или мутагена в наборах исходных данных."@ru ;
+    rdfs:range xsd:string .
+
+:groupNumber a owl:DatatypeProperty ;
+    rdfs:label "номер группы слотов"@ru ;
+    rdfs:comment "Номер группы, в которой расположен слот."@ru ;
+    rdfs:range xsd:integer .
+
+:hasColor a owl:ObjectProperty ;
+    rdfs:label "имеет цвет"@ru ;
+    rdfs:comment "Связывает навык, ветку или мутаген с одним из трёх игровых цветов."@ru ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :SkillTree :Skill :Mutagen ) ] ;
+    rdfs:range :Color .
+
+:hasMaximumRank a owl:ObjectProperty ;
+    rdfs:label "имеет максимальный ранг"@ru ;
+    rdfs:comment "Связывает навык со значением его максимального ранга."@ru ;
+    rdfs:domain :Skill ;
+    rdfs:range :SkillRank .
+
+:hasMutagenSize a owl:ObjectProperty ;
+    rdfs:label "имеет размер мутагена"@ru ;
+    rdfs:comment "Связывает цветной мутаген с одним из трёх размеров."@ru ;
+    rdfs:domain :Mutagen ;
+    rdfs:range :MutagenSize .
+
+:hasProgressionStage a owl:ObjectProperty ;
+    rdfs:label "имеет этап развития"@ru ;
+    rdfs:comment "Связывает механизм открытия слотов с его четырьмя этапами."@ru ;
+    rdfs:domain :MutationSlotUnlockMechanism ;
+    rdfs:range :MutationProgressionStage .
+
+:hasSkillTree a owl:ObjectProperty ;
+    rdfs:label "содержит ветку навыков"@ru ;
+    rdfs:comment "Связывает систему развития навыков с одной из четырёх веток."@ru ;
+    rdfs:domain :SkillTreeSystem ;
+    rdfs:range :SkillTree .
+
+:hasUnlockMechanism a owl:ObjectProperty ;
+    rdfs:label "имеет механизм открытия слотов"@ru ;
+    rdfs:comment "Связывает систему мутаций с механизмом «Усиленные синапсы»."@ru ;
+    rdfs:domain :MutationSystem ;
+    rdfs:range :MutationSlotUnlockMechanism .
+
+:increasesMutagenBonus a owl:ObjectProperty ;
+    rdfs:label "увеличивает бонус мутагена"@ru ;
+    rdfs:comment "Навык «Синергия» повышает бонусы мутагенов, установленных в слоты мутагенов."@ru ;
+    rdfs:domain :Skill ;
+    rdfs:range :Mutagen .
+
+:isRootSkill a owl:DatatypeProperty ;
+    rdfs:label "корневой навык"@ru ;
+    rdfs:comment "Истинно, если навык открыт без соединения с другим узлом дерева."@ru ;
+    rdfs:domain :Skill ;
+    rdfs:range xsd:boolean .
+
+:isVerifiedInGame a owl:DatatypeProperty ;
+    rdfs:label "проверено в игре"@ru ;
+    rdfs:comment "Отметка исходного набора о том, что описание навыка проверено непосредственно в игре."@ru ;
+    rdfs:domain :Skill ;
+    rdfs:range xsd:boolean .
+
+:matchesTreeColor a owl:ObjectProperty ;
+    rdfs:label "соответствует цвету ветки"@ru ;
+    rdfs:comment "Мутаген соответствует ветке того же цвета; это условие расчёта бонуса по слотам, а не свободная синергия со всеми навыками."@ru ;
+    rdfs:domain :Mutagen ;
+    rdfs:range :SkillTree .
+
+:maxBonusMultiplier a owl:DatatypeProperty ;
+    rdfs:label "максимальный множитель бонуса"@ru ;
+    rdfs:comment "Максимальное значение равно четырём базовым бонусам: базовый бонус плюс прибавка за три навыка того же цвета в группе."@ru ;
+    rdfs:domain :Mutagen ;
+    rdfs:range xsd:integer .
+
+:maxRank a owl:DatatypeProperty ;
+    rdfs:label "максимальный ранг"@ru ;
+    rdfs:comment "Максимальное число рангов навыка."@ru ;
+    rdfs:domain :Skill ;
+    rdfs:range xsd:integer .
+
+:maxStages a owl:DatatypeProperty ;
+    rdfs:label "число этапов"@ru ;
+    rdfs:comment "Количество этапов системы мутаций."@ru ;
+    rdfs:domain :MutationSlotUnlockMechanism ;
+    rdfs:range xsd:integer .
+
+:mutagenSize a owl:DatatypeProperty ;
+    rdfs:label "размер мутагена"@ru ;
+    rdfs:comment "Размер мутагена: малый, обычный или большой."@ru ;
+    rdfs:domain :Mutagen ;
+    rdfs:range xsd:string .
+
+:opensExtraAbilitySlot a owl:ObjectProperty ;
+    rdfs:label "открывает дополнительный слот"@ru ;
+    rdfs:comment "Связывает механизм «Усиленные синапсы» со всеми слотами, которые он открывает по этапам."@ru ;
+    rdfs:domain :MutationSlotUnlockMechanism ;
+    rdfs:range :ExtraAbilitySlot .
+
+:opensSkill a owl:ObjectProperty ;
+    rdfs:label "открывает навык"@ru ;
+    rdfs:comment "Направление связи: уже открытый навык → навык, который становится доступен. Для веток Бой, Знаки и Алхимия."@ru ;
+    rdfs:domain :Skill ;
+    rdfs:range :Skill .
+
+:passiveDescription a owl:DatatypeProperty ;
+    rdfs:label "описание пассивного бонуса"@ru ;
+    rdfs:comment "Название пассивного бонуса ветки, начисляемого за ранг установленного навыка."@ru ;
+    rdfs:domain :SkillTree ;
+    rdfs:range xsd:string .
+
+:passiveUnit a owl:DatatypeProperty ;
+    rdfs:label "единица пассивного бонуса"@ru ;
+    rdfs:comment "Единица измерения пассивного бонуса."@ru ;
+    rdfs:domain :SkillTree ;
+    rdfs:range xsd:string .
+
+:passiveValuePerRank a owl:DatatypeProperty ;
+    rdfs:label "величина пассивного бонуса за ранг"@ru ;
+    rdfs:comment "Числовая величина пассивного бонуса за каждый ранг установленного навыка."@ru ;
+    rdfs:domain :SkillTree ;
+    rdfs:range xsd:decimal .
+
+:positionInGroup a owl:DatatypeProperty ;
+    rdfs:label "позиция в группе"@ru ;
+    rdfs:comment "Позиция слота навыка внутри группы из трёх слотов."@ru ;
+    rdfs:domain :SkillSlot ;
+    rdfs:range xsd:integer .
+
+:rankNumber a owl:DatatypeProperty ;
+    rdfs:label "номер ранга"@ru ;
+    rdfs:comment "Числовое обозначение ранга навыка."@ru ;
+    rdfs:domain :SkillRank ;
+    rdfs:range xsd:integer .
+
+:referencesStat a owl:ObjectProperty ;
+    rdfs:label "ссылается на характеристику"@ru ;
+    rdfs:comment "В описании эффекта прямо упоминается эта характеристика; связь не означает дополнительный бонус, если его нет в тексте эффекта."@ru ;
+    rdfs:domain _:n050c352edc2949ca8553fab5337c3a34b4 ;
+    rdfs:range :Stat .
+
+:requiresMutagenColor a owl:ObjectProperty ;
+    rdfs:label "требует цвет мутагена"@ru ;
+    rdfs:comment "Цвет больших мутагенов, необходимых для исследования мутации."@ru ;
+    rdfs:domain :Mutation ;
+    rdfs:range :Color .
+
+:requiresMutation a owl:ObjectProperty ;
+    rdfs:label "требует мутацию"@ru ;
+    rdfs:comment "Направление связи: исследуемая мутация → мутация, которую необходимо исследовать предварительно."@ru ;
+    rdfs:domain :Mutation ;
+    rdfs:range :Mutation .
+
+:researchBlueMutagenCost a owl:DatatypeProperty ;
+    rdfs:label "стоимость в больших синих мутагенах"@ru ;
+    rdfs:comment "Количество больших синих мутагенов для исследования мутации."@ru ;
+    rdfs:domain :Mutation ;
+    rdfs:range xsd:integer .
+
+:researchGreenMutagenCost a owl:DatatypeProperty ;
+    rdfs:label "стоимость в больших зелёных мутагенах"@ru ;
+    rdfs:comment "Количество больших зелёных мутагенов для исследования мутации."@ru ;
+    rdfs:domain :Mutation ;
+    rdfs:range xsd:integer .
+
+:researchRedMutagenCost a owl:DatatypeProperty ;
+    rdfs:label "стоимость в больших красных мутагенах"@ru ;
+    rdfs:comment "Количество больших красных мутагенов для исследования мутации."@ru ;
+    rdfs:domain :Mutation ;
+    rdfs:range xsd:integer .
+
+:researchSkillPointCost a owl:DatatypeProperty ;
+    rdfs:label "стоимость в очках навыков"@ru ;
+    rdfs:comment "Количество очков навыков, требуемое для исследования мутации."@ru ;
+    rdfs:domain :Mutation ;
+    rdfs:range xsd:integer .
+
+:sharesGroupWithSkillSlot a owl:ObjectProperty ;
+    rdfs:label "находится в одной группе со слотом навыка"@ru ;
+    rdfs:comment "Связывает слот мутагена с тремя слотами навыков той же группы."@ru ;
+    rdfs:domain :MutagenSlot ;
+    rdfs:range :SkillSlot .
+
+:sizeName a owl:DatatypeProperty ;
+    rdfs:label "название размера"@ru ;
+    rdfs:comment "Русское обозначение размера мутагена."@ru ;
+    rdfs:domain :MutagenSize ;
+    rdfs:range xsd:string .
+
+:slotNumber a owl:DatatypeProperty ;
+    rdfs:label "номер слота"@ru ;
+    rdfs:comment "Порядковый номер слота внутри соответствующего типа."@ru ;
+    rdfs:range xsd:integer .
+
+:stageNumber a owl:DatatypeProperty ;
+    rdfs:label "номер этапа"@ru ;
+    rdfs:comment "Порядковый номер этапа развития механизма «Усиленные синапсы»."@ru ;
+    rdfs:domain :MutationProgressionStage ;
+    rdfs:range xsd:integer .
+
+:systemEffect a owl:DatatypeProperty ;
+    rdfs:label "описание работы системы"@ru ;
+    rdfs:comment "Текстовое описание правил системы мутаций."@ru ;
+    rdfs:domain :MutationSlotUnlockMechanism ;
+    rdfs:range xsd:string .
+
+:unlockAtResearchedMutations a owl:DatatypeProperty ;
+    rdfs:label "открывается при числе исследованных мутаций"@ru ;
+    rdfs:comment "Количество исследованных мутаций, необходимое для открытия дополнительного слота."@ru ;
+    rdfs:domain :ExtraAbilitySlot ;
+    rdfs:range xsd:integer .
+
+:unlockAtSkillPoints a owl:DatatypeProperty ;
+    rdfs:label "открывается при количестве очков навыков"@ru ;
+    rdfs:comment "Общее число полученных очков навыков, при котором открывается слот. Это не уровень персонажа."@ru ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( :SkillSlot :MutagenSlot ) ] ;
+    rdfs:range xsd:integer .
+
+:unlocksExtraAbilitySlot a owl:ObjectProperty ;
+    rdfs:label "открывает дополнительный слот способности"@ru ;
+    rdfs:comment "Связывает конкретный этап развития с соответствующим дополнительным слотом."@ru ;
+    rdfs:domain :MutationProgressionStage ;
+    rdfs:range :ExtraAbilitySlot .
+
+:ArmorClass_Heavy a :ArmorClass ;
+    rdfs:label "Тяжёлая броня"@ru ;
+    :englishName "Heavy Armor" .
+
+:ArmorClass_Light a :ArmorClass ;
+    rdfs:label "Лёгкая броня"@ru ;
+    :englishName "Light Armor" .
+
+:Mutagen_Bluemutagen a :Mutagen ;
+    rdfs:label "Синий мутаген"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/mutagens.js> ;
+    :bonusUnit "%" ;
+    :bonusValue 7 ;
+    :boostsStat :Stat_SignIntensity ;
+    :englishName "Blue mutagen" ;
+    :gameId "blue-normal" ;
+    :hasColor :Color_Blue ;
+    :hasMutagenSize :MutagenSize_Normal ;
+    :matchesTreeColor :SkillTree_Signs ;
+    :maxBonusMultiplier 4 ;
+    :mutagenSize "обычный" ;
+    rdfs:comment "Бонус мутагена начисляется базово один раз и дополнительно за каждый установленный в той же группе слотированный навык соответствующего цвета; предел — четырёхкратное значение."@ru .
+
+:Mutagen_Greaterbluemutagen a :Mutagen ;
+    rdfs:label "Большой синий мутаген"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/mutagens.js> ;
+    :bonusUnit "%" ;
+    :bonusValue 10 ;
+    :boostsStat :Stat_SignIntensity ;
+    :englishName "Greater blue mutagen" ;
+    :gameId "blue-greater" ;
+    :hasColor :Color_Blue ;
+    :hasMutagenSize :MutagenSize_Greater ;
+    :matchesTreeColor :SkillTree_Signs ;
+    :maxBonusMultiplier 4 ;
+    :mutagenSize "большой" ;
+    rdfs:comment "Бонус мутагена начисляется базово один раз и дополнительно за каждый установленный в той же группе слотированный навык соответствующего цвета; предел — четырёхкратное значение."@ru .
+
+:Mutagen_Greatergreenmutagen a :Mutagen ;
+    rdfs:label "Большой зелёный мутаген"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/mutagens.js> ;
+    :bonusUnit "очков живучести" ;
+    :bonusValue 150 ;
+    :boostsStat :Stat_Vitality ;
+    :englishName "Greater green mutagen" ;
+    :gameId "green-greater" ;
+    :hasColor :Color_Green ;
+    :hasMutagenSize :MutagenSize_Greater ;
+    :matchesTreeColor :SkillTree_Alchemy ;
+    :maxBonusMultiplier 4 ;
+    :mutagenSize "большой" ;
+    rdfs:comment "Бонус мутагена начисляется базово один раз и дополнительно за каждый установленный в той же группе слотированный навык соответствующего цвета; предел — четырёхкратное значение."@ru .
+
+:Mutagen_Greaterredmutagen a :Mutagen ;
+    rdfs:label "Большой красный мутаген"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/mutagens.js> ;
+    :bonusUnit "%" ;
+    :bonusValue 10 ;
+    :boostsStat :Stat_AttackPower ;
+    :englishName "Greater red mutagen" ;
+    :gameId "red-greater" ;
+    :hasColor :Color_Red ;
+    :hasMutagenSize :MutagenSize_Greater ;
+    :matchesTreeColor :SkillTree_Combat ;
+    :maxBonusMultiplier 4 ;
+    :mutagenSize "большой" ;
+    rdfs:comment "Бонус мутагена начисляется базово один раз и дополнительно за каждый установленный в той же группе слотированный навык соответствующего цвета; предел — четырёхкратное значение."@ru .
+
+:Mutagen_Greenmutagen a :Mutagen ;
+    rdfs:label "Зелёный мутаген"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/mutagens.js> ;
+    :bonusUnit "очков живучести" ;
+    :bonusValue 100 ;
+    :boostsStat :Stat_Vitality ;
+    :englishName "Green mutagen" ;
+    :gameId "green-normal" ;
+    :hasColor :Color_Green ;
+    :hasMutagenSize :MutagenSize_Normal ;
+    :matchesTreeColor :SkillTree_Alchemy ;
+    :maxBonusMultiplier 4 ;
+    :mutagenSize "обычный" ;
+    rdfs:comment "Бонус мутагена начисляется базово один раз и дополнительно за каждый установленный в той же группе слотированный навык соответствующего цвета; предел — четырёхкратное значение."@ru .
+
+:Mutagen_Lesserbluemutagen a :Mutagen ;
+    rdfs:label "Малый синий мутаген"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/mutagens.js> ;
+    :bonusUnit "%" ;
+    :bonusValue 5 ;
+    :boostsStat :Stat_SignIntensity ;
+    :englishName "Lesser blue mutagen" ;
+    :gameId "blue-lesser" ;
+    :hasColor :Color_Blue ;
+    :hasMutagenSize :MutagenSize_Lesser ;
+    :matchesTreeColor :SkillTree_Signs ;
+    :maxBonusMultiplier 4 ;
+    :mutagenSize "малый" ;
+    rdfs:comment "Бонус мутагена начисляется базово один раз и дополнительно за каждый установленный в той же группе слотированный навык соответствующего цвета; предел — четырёхкратное значение."@ru .
+
+:Mutagen_Lessergreenmutagen a :Mutagen ;
+    rdfs:label "Малый зелёный мутаген"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/mutagens.js> ;
+    :bonusUnit "очков живучести" ;
+    :bonusValue 50 ;
+    :boostsStat :Stat_Vitality ;
+    :englishName "Lesser green mutagen" ;
+    :gameId "green-lesser" ;
+    :hasColor :Color_Green ;
+    :hasMutagenSize :MutagenSize_Lesser ;
+    :matchesTreeColor :SkillTree_Alchemy ;
+    :maxBonusMultiplier 4 ;
+    :mutagenSize "малый" ;
+    rdfs:comment "Бонус мутагена начисляется базово один раз и дополнительно за каждый установленный в той же группе слотированный навык соответствующего цвета; предел — четырёхкратное значение."@ru .
+
+:Mutagen_Lesserredmutagen a :Mutagen ;
+    rdfs:label "Малый красный мутаген"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/mutagens.js> ;
+    :bonusUnit "%" ;
+    :bonusValue 5 ;
+    :boostsStat :Stat_AttackPower ;
+    :englishName "Lesser red mutagen" ;
+    :gameId "red-lesser" ;
+    :hasColor :Color_Red ;
+    :hasMutagenSize :MutagenSize_Lesser ;
+    :matchesTreeColor :SkillTree_Combat ;
+    :maxBonusMultiplier 4 ;
+    :mutagenSize "малый" ;
+    rdfs:comment "Бонус мутагена начисляется базово один раз и дополнительно за каждый установленный в той же группе слотированный навык соответствующего цвета; предел — четырёхкратное значение."@ru .
+
+:Mutagen_Redmutagen a :Mutagen ;
+    rdfs:label "Красный мутаген"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/mutagens.js> ;
+    :bonusUnit "%" ;
+    :bonusValue 7 ;
+    :boostsStat :Stat_AttackPower ;
+    :englishName "Red mutagen" ;
+    :gameId "red-normal" ;
+    :hasColor :Color_Red ;
+    :hasMutagenSize :MutagenSize_Normal ;
+    :matchesTreeColor :SkillTree_Combat ;
+    :maxBonusMultiplier 4 ;
+    :mutagenSize "обычный" ;
+    rdfs:comment "Бонус мутагена начисляется базово один раз и дополнительно за каждый установленный в той же группе слотированный навык соответствующего цвета; предел — четырёхкратное значение."@ru .
+
+:MutationProgressionStage_1 a :MutationProgressionStage ;
+    rdfs:label "Этап 1 системы «Усиленные синапсы»"@ru ;
+    :stageNumber 1 ;
+    :unlocksExtraAbilitySlot :ExtraAbilitySlot_1 .
+
+:MutationProgressionStage_2 a :MutationProgressionStage ;
+    rdfs:label "Этап 2 системы «Усиленные синапсы»"@ru ;
+    :stageNumber 2 ;
+    :unlocksExtraAbilitySlot :ExtraAbilitySlot_2 .
+
+:MutationProgressionStage_3 a :MutationProgressionStage ;
+    rdfs:label "Этап 3 системы «Усиленные синапсы»"@ru ;
+    :stageNumber 3 ;
+    :unlocksExtraAbilitySlot :ExtraAbilitySlot_3 .
+
+:MutationProgressionStage_4 a :MutationProgressionStage ;
+    rdfs:label "Этап 4 системы «Усиленные синапсы»"@ru ;
+    :stageNumber 4 ;
+    :unlocksExtraAbilitySlot :ExtraAbilitySlot_4 .
+
+:MutationSystem_StrengthenedSynapses a :MutationSlotUnlockMechanism ;
+    rdfs:label "Усиленные синапсы"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/mutations.js> ;
+    :englishName "Strengthened Synapses" ;
+    :extraSlotsPerStage 1 ;
+    :hasProgressionStage :MutationProgressionStage_1,
+        :MutationProgressionStage_2,
+        :MutationProgressionStage_3,
+        :MutationProgressionStage_4 ;
+    :maxStages 4 ;
+    :opensExtraAbilitySlot :ExtraAbilitySlot_1,
+        :ExtraAbilitySlot_2,
+        :ExtraAbilitySlot_3,
+        :ExtraAbilitySlot_4 ;
+    :systemEffect "Каждый из четырёх этапов открывает один дополнительный слот способности в панели персонажа. В эти слоты можно помещать способности только того цвета, который соответствует активной мутации. Для этапов требуется исследовать 2, 4, 8 и 12 мутаций." .
+
+:Mutation_ConductorsofMagic a :Mutation ;
+    rdfs:label "Проводники магии"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/mutations.js> ;
+    :acceptsSkillColor :Color_Blue,
+        :Color_Red ;
+    :effectText "Когда Геральт достаёт из ножен магический, уникальный или ведьмачий меч, урон Знаков увеличивается на 50% от урона, наносимого этим мечом." ;
+    :englishName "Conductors of Magic" ;
+    :gameId "mutation1" ;
+    :requiresMutagenColor :Color_Blue,
+        :Color_Red ;
+    :requiresMutation :Mutation_PiercingCold ;
+    :researchBlueMutagenCost 3 ;
+    :researchGreenMutagenCost 0 ;
+    :researchRedMutagenCost 2 ;
+    :researchSkillPointCost 5 .
+
+:Mutation_Metamorphosis a :Mutation ;
+    rdfs:label "Метаморфоза"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/mutations.js> ;
+    :acceptsSkillColor :Color_Blue,
+        :Color_Green,
+        :Color_Red ;
+    :effectText "Нанесение критических эффектов противникам активирует случайный отвар на 120 секунд без затрат токсичности. Одновременно могут действовать не более пяти отваров, активированных этой мутацией. Ведьмачье чутьё помогает лучше видеть в тёмных местах." ;
+    :englishName "Metamorphosis" ;
+    :gameId "mutation12" ;
+    :requiresMutagenColor :Color_Blue,
+        :Color_Green,
+        :Color_Red ;
+    :requiresMutation :Mutation_CatEyes ;
+    :researchBlueMutagenCost 2 ;
+    :researchGreenMutagenCost 3 ;
+    :researchRedMutagenCost 2 ;
+    :researchSkillPointCost 7 .
+
+:Mutation_MutatedSkin a :Mutation ;
+    rdfs:label "Мутировавшая кожа"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/mutations.js> ;
+    :acceptsSkillColor :Color_Green,
+        :Color_Red ;
+    :effectText "Каждое очко адреналина уменьшает получаемый урон на 15%, максимум на 45%." ;
+    :englishName "Mutated Skin" ;
+    :gameId "mutation5" ;
+    :referencesStat :Stat_Adrenaline ;
+    :requiresMutagenColor :Color_Green,
+        :Color_Red ;
+    :requiresMutation :Mutation_Euphoria ;
+    :researchBlueMutagenCost 0 ;
+    :researchGreenMutagenCost 3 ;
+    :researchRedMutagenCost 2 ;
+    :researchSkillPointCost 5 .
+
+:Mutation_SecondLife a :Mutation ;
+    rdfs:label "Вторая жизнь"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/mutations.js> ;
+    :acceptsSkillColor :Color_Blue,
+        :Color_Green,
+        :Color_Red ;
+    :effectText "Когда живучесть достигает 0, Геральт на время становится неуязвимым и восстанавливает 100% живучести. Эффект может сработать один раз в 120 секунд." ;
+    :englishName "Second Life" ;
+    :gameId "mutation11" ;
+    :requiresMutagenColor :Color_Blue,
+        :Color_Green,
+        :Color_Red ;
+    :requiresMutation :Mutation_AdrenalineRush ;
+    :researchBlueMutagenCost 2 ;
+    :researchGreenMutagenCost 2 ;
+    :researchRedMutagenCost 3 ;
+    :researchSkillPointCost 7 .
+
+:SkillSlot_01 a :SkillSlot ;
+    rdfs:label "Слот навыка 1"@ru ;
+    :groupNumber 1 ;
+    :positionInGroup 1 ;
+    :slotNumber 1 ;
+    :unlockAtSkillPoints 0 .
+
+:SkillSlot_02 a :SkillSlot ;
+    rdfs:label "Слот навыка 2"@ru ;
+    :groupNumber 1 ;
+    :positionInGroup 2 ;
+    :slotNumber 2 ;
+    :unlockAtSkillPoints 2 .
+
+:SkillSlot_03 a :SkillSlot ;
+    rdfs:label "Слот навыка 3"@ru ;
+    :groupNumber 1 ;
+    :positionInGroup 3 ;
+    :slotNumber 3 ;
+    :unlockAtSkillPoints 4 .
+
+:SkillSlot_04 a :SkillSlot ;
+    rdfs:label "Слот навыка 4"@ru ;
+    :groupNumber 2 ;
+    :positionInGroup 1 ;
+    :slotNumber 4 ;
+    :unlockAtSkillPoints 6 .
+
+:SkillSlot_05 a :SkillSlot ;
+    rdfs:label "Слот навыка 5"@ru ;
+    :groupNumber 2 ;
+    :positionInGroup 2 ;
+    :slotNumber 5 ;
+    :unlockAtSkillPoints 8 .
+
+:SkillSlot_06 a :SkillSlot ;
+    rdfs:label "Слот навыка 6"@ru ;
+    :groupNumber 2 ;
+    :positionInGroup 3 ;
+    :slotNumber 6 ;
+    :unlockAtSkillPoints 10 .
+
+:SkillSlot_07 a :SkillSlot ;
+    rdfs:label "Слот навыка 7"@ru ;
+    :groupNumber 3 ;
+    :positionInGroup 1 ;
+    :slotNumber 7 ;
+    :unlockAtSkillPoints 12 .
+
+:SkillSlot_08 a :SkillSlot ;
+    rdfs:label "Слот навыка 8"@ru ;
+    :groupNumber 3 ;
+    :positionInGroup 2 ;
+    :slotNumber 8 ;
+    :unlockAtSkillPoints 15 .
+
+:SkillSlot_09 a :SkillSlot ;
+    rdfs:label "Слот навыка 9"@ru ;
+    :groupNumber 3 ;
+    :positionInGroup 3 ;
+    :slotNumber 9 ;
+    :unlockAtSkillPoints 18 .
+
+:SkillSlot_10 a :SkillSlot ;
+    rdfs:label "Слот навыка 10"@ru ;
+    :groupNumber 4 ;
+    :positionInGroup 1 ;
+    :slotNumber 10 ;
+    :unlockAtSkillPoints 22 .
+
+:SkillSlot_11 a :SkillSlot ;
+    rdfs:label "Слот навыка 11"@ru ;
+    :groupNumber 4 ;
+    :positionInGroup 2 ;
+    :slotNumber 11 ;
+    :unlockAtSkillPoints 26 .
+
+:SkillSlot_12 a :SkillSlot ;
+    rdfs:label "Слот навыка 12"@ru ;
+    :groupNumber 4 ;
+    :positionInGroup 3 ;
+    :slotNumber 12 ;
+    :unlockAtSkillPoints 30 .
+
+:Skill_AdrenalineBurst a :GeneralSkill,
+        :Skill ;
+    rdfs:label "Всплеск адреналина"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/general.js> ;
+    :belongsToTree :SkillTree_General ;
+    :connectedToSkill :Skill_CatSchoolTechniques,
+        :Skill_SurvivalInstinct ;
+    :effectText "Увеличивает прирост адреналина на 2% / 4% / 6% и позволяет Знакам генерировать адреналин." ;
+    :englishName "Adrenaline Burst" ;
+    :gameId "perk_42" ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :referencesStat :Stat_Adrenaline .
+
+:Skill_AdvancedPyrotechnics a :GeneralSkill,
+        :Skill ;
+    rdfs:label "Продвинутая пиротехника"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/general.js> ;
+    :belongsToTree :SkillTree_General ;
+    :connectedToSkill :Skill_ElementalAttunement,
+        :Skill_ViperSchoolTechniques ;
+    :effectText "При броске бомба с вероятностью 10% / 20% / 30% не расходуется. Также даёт невосприимчивость к урону от собственной брошенной бомбы." ;
+    :englishName "Advanced Pyrotechnics" ;
+    :gameId "perk_39" ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 .
+
+:Skill_AngerManagement a :GeneralSkill,
+        :Skill ;
+    rdfs:label "Управление гневом"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/general.js> ;
+    :belongsToTree :SkillTree_General ;
+    :connectedToSkill :Skill_BearSchoolTechniques,
+        :Skill_GriffinSchoolTechniques,
+        :Skill_SurvivalInstinct,
+        :Skill_Synergy ;
+    :effectText "Позволяет применять Знаки за счёт очков адреналина, когда выносливость исчерпана. Стоимость одного применения: 2 / 1,5 / 1 очка адреналина." ;
+    :englishName "Anger Management" ;
+    :gameId "perk_34" ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :referencesStat :Stat_Adrenaline,
+        :Stat_Stamina .
+
+:Skill_ArrowDeflection a :CombatSkill,
+        :Skill ;
+    rdfs:label "Отражение стрел"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/combat.js> ;
+    :belongsToTree :SkillTree_Combat ;
+    :effectText "Позволяет парировать стрелы дальнего боя. Парирование в точный момент отражает стрелу обратно во врага и наносит урон. Шанс мгновенно убить цель: 15% / 30% / 45%; дополнительный урон отражённой стрелы на рангах 2 и 3 составляет 50% и 100%." ;
+    :englishName "Arrow Deflection" ;
+    :gameId "sword_s33" ;
+    :hasColor :Color_Red ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill true ;
+    :maxRank 3 ;
+    :opensSkill :Skill_ColdBlood,
+        :Skill_Resolve .
+
+:Skill_AttackistheBestDefense a :GeneralSkill,
+        :Skill ;
+    rdfs:label "Атака — лучшая защита"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/general.js> ;
+    :belongsToTree :SkillTree_General ;
+    :connectedToSkill :Skill_BearSchoolTechniques,
+        :Skill_CatSchoolTechniques,
+        :Skill_StrongBack,
+        :Skill_WolfSchoolTechniques ;
+    :effectText "Каждое успешное защитное действие генерирует очки адреналина. Эффект растёт с каждым рангом навыка; точная величина в исходном тексте не указана." ;
+    :englishName "Attack is the Best Defense" ;
+    :gameId "perk_31" ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 .
+
+:Skill_BattleFrenzy a :GeneralSkill,
+        :Skill ;
+    rdfs:label "Боевое неистовство"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/general.js> ;
+    :belongsToTree :SkillTree_General ;
+    :connectedToSkill :Skill_CatSchoolTechniques,
+        :Skill_StrongBack ;
+    :effectText "Увеличивает шанс критического удара на 3% / 6% / 9% за каждое доступное очко адреналина." ;
+    :englishName "Battle Frenzy" ;
+    :gameId "perk_40" ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :referencesStat :Stat_Adrenaline .
+
+:Skill_Delusion a :SignSkill,
+        :Skill ;
+    rdfs:label "Морок"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/signs.js> ;
+    :belongsToTree :SkillTree_Signs ;
+    :effectText "Цель не приближается к Геральту во время применения Аксия. Также увеличивается эффективность Аксия в диалогах." ;
+    :englishName "Delusion" ;
+    :gameId "magic_s17" ;
+    :hasColor :Color_Blue ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill true ;
+    :maxRank 3 ;
+    :opensSkill :Skill_Puppetmaster .
+
+:Skill_Efficiency a :AlchemySkill,
+        :Skill ;
+    rdfs:label "Эффективность"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/alchemy.js> ;
+    :belongsToTree :SkillTree_Alchemy ;
+    :effectText "Увеличивает максимальное количество бомб в каждом слоте на 1 / 2 / 3." ;
+    :englishName "Efficiency" ;
+    :gameId "alchemy_s8" ;
+    :hasColor :Color_Green ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill true ;
+    :maxRank 3 ;
+    :opensSkill :Skill_HunterInstinct,
+        :Skill_PoisonedBlades,
+        :Skill_Pyrotechnics .
+
+:Skill_ExplodingShield a :SignSkill,
+        :Skill ;
+    rdfs:label "Взрывной щит"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/signs.js> ;
+    :belongsToTree :SkillTree_Signs ;
+    :effectText "При разрушении щит Квена отбрасывает врагов. Сила отбрасывания растёт с рангом навыка. Возвращает атакующему 10% / 20% / 30% поглощённого урона." ;
+    :englishName "Exploding Shield" ;
+    :gameId "magic_s13" ;
+    :hasColor :Color_Blue ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill true ;
+    :maxRank 3 ;
+    :opensSkill :Skill_ActiveShield .
+
+:Skill_FarReachingAard a :SignSkill,
+        :Skill ;
+    rdfs:label "Дальний Аард"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/signs.js> ;
+    :belongsToTree :SkillTree_Signs ;
+    :effectText "Увеличивает дальность Аарда на 1 / 2 / 3 ярда." ;
+    :englishName "Far-Reaching Aard" ;
+    :gameId "magic_s20" ;
+    :hasColor :Color_Blue ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill true ;
+    :maxRank 3 ;
+    :opensSkill :Skill_AardSweep .
+
+:Skill_Frenzy a :AlchemySkill,
+        :Skill ;
+    rdfs:label "Исступление"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/alchemy.js> ;
+    :belongsToTree :SkillTree_Alchemy ;
+    :effectText "Если токсичность от зелий превышает 1, время автоматически замедляется на 5% / 10% / 15%, когда враг готовится к контратаке." ;
+    :englishName "Frenzy" ;
+    :gameId "alchemy_s16" ;
+    :hasColor :Color_Green ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill true ;
+    :maxRank 3 ;
+    :opensSkill :Skill_EndurePain,
+        :Skill_HunterInstinct,
+        :Skill_PoisonedBlades ;
+    :referencesStat :Stat_Toxicity .
+
+:Skill_MeltArmor a :SignSkill,
+        :Skill ;
+    rdfs:label "Плавление брони"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/signs.js> ;
+    :belongsToTree :SkillTree_Signs ;
+    :effectText "Урон Игни также уменьшает броню противника; величина снижения растёт с рангом навыка. Шанс поджечь врага увеличивается на 10% / 20% / 30%." ;
+    :englishName "Melt Armor" ;
+    :gameId "magic_s8" ;
+    :hasColor :Color_Blue ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill true ;
+    :maxRank 3 ;
+    :opensSkill :Skill_Firestream .
+
+:Skill_MetabolicBoost a :GeneralSkill,
+        :Skill ;
+    rdfs:label "Ускорение метаболизма"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/general.js> ;
+    :belongsToTree :SkillTree_General ;
+    :connectedToSkill :Skill_Synergy,
+        :Skill_ViperSchoolTechniques ;
+    :effectText "Расходует адреналин и уменьшает стоимость зелий по токсичности на 10% / 20% / 30% за каждое очко адреналина. Не действует на мутагенные отвары." ;
+    :englishName "Metabolic Boost" ;
+    :gameId "perk_32" ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :referencesStat :Stat_Adrenaline,
+        :Stat_Toxicity .
+
+:Skill_MuscleMemory a :CombatSkill,
+        :Skill ;
+    rdfs:label "Мышечная память"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/combat.js> ;
+    :belongsToTree :SkillTree_Combat ;
+    :effectText "После успешного уклонения или переката следующая быстрая атака наносит на 30% больше урона. На рангах 2 и 3 бонус действует соответственно на следующие две и три быстрые атаки подряд." ;
+    :englishName "Muscle Memory" ;
+    :gameId "sword_s22" ;
+    :hasColor :Color_Red ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill true ;
+    :maxRank 3 ;
+    :opensSkill :Skill_StrengthTraining,
+        :Skill_ThreeStrikes .
+
+:Skill_Refreshment a :AlchemySkill,
+        :Skill ;
+    rdfs:label "Освежение"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/alchemy.js> ;
+    :belongsToTree :SkillTree_Alchemy ;
+    :effectText "Каждая доза зелья восстанавливает 10% / 20% / 30% живучести." ;
+    :englishName "Refreshment" ;
+    :gameId "alchemy_s2" ;
+    :hasColor :Color_Green ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill true ;
+    :maxRank 3 ;
+    :opensSkill :Skill_Adaptability,
+        :Skill_HunterInstinct,
+        :Skill_Pyrotechnics .
+
+:Skill_SustainedGlyphs a :SignSkill,
+        :Skill ;
+    rdfs:label "Устойчивые глифы"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/signs.js> ;
+    :belongsToTree :SkillTree_Signs ;
+    :effectText "Увеличивает длительность действия Знаков на 5 / 10 / 15 секунд, а радиус действия — на 10% / 20% / 30%. Также увеличивает число зарядов альтернативного режима на 2 / 4 / 6 и число ловушек стандартного режима на 1 / 2 / 3." ;
+    :englishName "Sustained Glyphs" ;
+    :gameId "magic_s42" ;
+    :hasColor :Color_Blue ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill true ;
+    :maxRank 3 ;
+    :opensSkill :Skill_MagicTrap .
+
+:Stat_BombDamage a :Stat ;
+    rdfs:label "Урон бомб"@ru ;
+    :englishName "Bomb damage" .
+
+:Stat_PotionDuration a :Stat ;
+    rdfs:label "Длительность действия зелий"@ru ;
+    :englishName "Potion duration" .
+
+:Stat_StaminaRegeneration a :Stat ;
+    rdfs:label "Регенерация выносливости"@ru ;
+    :englishName "Stamina regeneration" .
+
+:belongsToTree a owl:ObjectProperty ;
+    rdfs:label "принадлежит ветке"@ru ;
+    rdfs:comment "Связывает навык с одной из четырёх веток."@ru ;
+    rdfs:domain :Skill ;
+    rdfs:range :SkillTree ;
+    owl:inverseOf :hasSkill .
+
+:hasSkill a owl:ObjectProperty ;
+    rdfs:label "содержит навык"@ru ;
+    rdfs:comment "Связывает ветку развития с входящими в неё навыками; обратное свойство — belongsToTree."@ru ;
+    rdfs:domain :SkillTree ;
+    rdfs:range :Skill ;
+    owl:inverseOf :belongsToTree .
+
+:AbilitySlot a owl:Class ;
+    rdfs:label "Слот способности"@ru ;
+    rdfs:comment "Слот панели персонажа, в который устанавливается навык или другая способность."@ru ;
+    rdfs:subClassOf :CharacterPanelSlot ;
+    owl:disjointWith :MutagenSlot .
+
+:CharacterDevelopmentSystem a owl:Class ;
+    rdfs:label "Система развития персонажа"@ru ;
+    rdfs:comment "Общий класс систем развития персонажа."@ru,
+        "Общий класс систем, которые организуют развитие навыков и исследование мутаций."@ru .
+
+:CharacterPanelSlot a owl:Class ;
+    rdfs:label "Слот панели персонажа"@ru ;
+    rdfs:comment "Общий класс слотов, представленных на панели персонажа."@ru .
+
+:ExtraAbilitySlot_1 a :ExtraAbilitySlot ;
+    rdfs:label "Дополнительный слот способности 1"@ru ;
+    :slotNumber 1 ;
+    :unlockAtResearchedMutations 2 .
+
+:ExtraAbilitySlot_2 a :ExtraAbilitySlot ;
+    rdfs:label "Дополнительный слот способности 2"@ru ;
+    :slotNumber 2 ;
+    :unlockAtResearchedMutations 4 .
+
+:ExtraAbilitySlot_3 a :ExtraAbilitySlot ;
+    rdfs:label "Дополнительный слот способности 3"@ru ;
+    :slotNumber 3 ;
+    :unlockAtResearchedMutations 8 .
+
+:ExtraAbilitySlot_4 a :ExtraAbilitySlot ;
+    rdfs:label "Дополнительный слот способности 4"@ru ;
+    :slotNumber 4 ;
+    :unlockAtResearchedMutations 12 .
+
+:Mutation_AdrenalineRush a :Mutation ;
+    rdfs:label "Прилив адреналина"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/mutations.js> ;
+    :acceptsSkillColor :Color_Blue,
+        :Color_Red ;
+    :effectText "В начале боя на 30 секунд сила атаки мечом и интенсивность Знаков увеличиваются на 30% за каждого противника после первого. Например, против 11 врагов бонус составляет 300%. После окончания эффекта сила атаки мечом и интенсивность Знаков уменьшаются на 10% за каждого участвовавшего в бою противника после первого; снижение ограничено 70%." ;
+    :englishName "Adrenaline Rush" ;
+    :gameId "mutation7" ;
+    :requiresMutagenColor :Color_Blue,
+        :Color_Red ;
+    :requiresMutation :Mutation_Bloodbath,
+        :Mutation_PiercingCold ;
+    :researchBlueMutagenCost 3 ;
+    :researchGreenMutagenCost 0 ;
+    :researchRedMutagenCost 2 ;
+    :researchSkillPointCost 5 .
+
+:Mutation_CatEyes a :Mutation ;
+    rdfs:label "Кошачьи глаза"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/mutations.js> ;
+    :acceptsSkillColor :Color_Green,
+        :Color_Red ;
+    :effectText "Урон арбалета повышается на величину, зависящую от используемого арбалета; точное значение в извлечённом описании не указано. Шанс критического удара из арбалета увеличивается на 50%. Болты пробивают противников и сбивают их с ног или оглушают. Противники с полной живучестью, поражённые болтом, теряют 15% живучести." ;
+    :englishName "Cat Eyes" ;
+    :gameId "mutation9" ;
+    :requiresMutagenColor :Color_Green,
+        :Color_Red ;
+    :requiresMutation :Mutation_Bloodbath,
+        :Mutation_Euphoria ;
+    :researchBlueMutagenCost 0 ;
+    :researchGreenMutagenCost 3 ;
+    :researchRedMutagenCost 2 ;
+    :researchSkillPointCost 5 .
+
+:Mutation_DeadlyCounter a :Mutation ;
+    rdfs:label "Смертельная контратака"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/mutations.js> ;
+    :acceptsSkillColor :Color_Red ;
+    :effectText "Удары мечом наносят на 25% больше урона людям, невосприимчивым к контратакам, и монстрам. В остальных случаях, если живучесть атакующего ниже 25%, контратака немедленно запускает добивание." ;
+    :englishName "Deadly Counter" ;
+    :gameId "mutation8" ;
+    :requiresMutagenColor :Color_Red ;
+    :researchBlueMutagenCost 0 ;
+    :researchGreenMutagenCost 0 ;
+    :researchRedMutagenCost 2 ;
+    :researchSkillPointCost 2 .
+
+:Mutation_MagicSensibilities a :Mutation ;
+    rdfs:label "Магическая чувствительность"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/mutations.js> ;
+    :acceptsSkillColor :Color_Blue ;
+    :effectText "Знаки могут наносить критические удары. Шанс критического удара и его урон увеличиваются с интенсивностью Знаков. В базовом состоянии указаны шанс 30% и дополнительный критический урон 100%. Противники, убитые критическими ударами Знаков, взрываются." ;
+    :englishName "Magic Sensibilities" ;
+    :gameId "mutation2" ;
+    :requiresMutagenColor :Color_Blue ;
+    :researchBlueMutagenCost 2 ;
+    :researchGreenMutagenCost 0 ;
+    :researchRedMutagenCost 0 ;
+    :researchSkillPointCost 2 .
+
+:Mutation_ToxicBlood a :Mutation ;
+    rdfs:label "Токсичная кровь"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/mutations.js> ;
+    :acceptsSkillColor :Color_Green ;
+    :effectText "Каждый раз, когда Геральт получает урон в ближнем бою, атакующий противник получает ответный урон в размере 3% от полученного урона за каждую единицу токсичности Геральта. Базовая величина — 3%; максимум — 300%." ;
+    :englishName "Toxic Blood" ;
+    :gameId "mutation4" ;
+    :referencesStat :Stat_Toxicity ;
+    :requiresMutagenColor :Color_Green ;
+    :researchBlueMutagenCost 0 ;
+    :researchGreenMutagenCost 2 ;
+    :researchRedMutagenCost 0 ;
+    :researchSkillPointCost 2 .
+
+:SkillTreeSystem a owl:Class ;
+    rdfs:label "Система развития навыков"@ru ;
+    rdfs:comment "Система из четырёх веток: Бой, Знаки, Алхимия и Общие."@ru,
+        "Система, объединяющая четыре ветки развития навыков."@ru ;
+    rdfs:subClassOf :CharacterDevelopmentSystem .
+
+:Skill_AardSweep a :SignSkill,
+        :Skill ;
+    rdfs:label "Аард-развёртка"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/signs.js> ;
+    :belongsToTree :SkillTree_Signs ;
+    :effectText "Режим альтернативного Знака: Аард сбивает с ног всех противников в определённом радиусе. На рангах 1 и 2 шанс сбивания с ног снижен соответственно на 21% и 17%; на ранге 3 это снижение не указано." ;
+    :englishName "Aard Sweep" ;
+    :gameId "magic_s1" ;
+    :hasColor :Color_Blue ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_Shockwave .
+
+:Skill_AcquiredTolerance a :AlchemySkill,
+        :Skill ;
+    rdfs:label "Приобретённая толерантность"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/alchemy.js> ;
+    :belongsToTree :SkillTree_Alchemy ;
+    :effectText "Каждый изученный алхимический рецепт увеличивает максимальную токсичность на 1 / 2 / 3 единицы." ;
+    :englishName "Acquired Tolerance" ;
+    :gameId "alchemy_s18" ;
+    :hasColor :Color_Green ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_TissueTransmutation ;
+    :referencesStat :Stat_Toxicity .
+
+:Skill_ActiveShield a :SignSkill,
+        :Skill ;
+    rdfs:label "Активный щит"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/signs.js> ;
+    :belongsToTree :SkillTree_Signs ;
+    :effectText "Создаёт активный щит. Поддержание щита и блокирование им расходуют выносливость: 100% на ранге 1, 50% на ранге 2; на ранге 3 выносливость не расходуется. Поглощённый щитом урон восстанавливает живучесть." ;
+    :englishName "Active Shield" ;
+    :gameId "magic_s4" ;
+    :hasColor :Color_Blue ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_Domination,
+        :Skill_SuperchargedGlyphs .
+
+:Skill_Adaptability a :AlchemySkill,
+        :Skill ;
+    rdfs:label "Адаптивность"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/alchemy.js> ;
+    :belongsToTree :SkillTree_Alchemy ;
+    :effectText "Увеличивает длительность действия всех мутагенных отваров на 33% / 67% / 100%." ;
+    :englishName "Adaptability" ;
+    :gameId "alchemy_s14" ;
+    :hasColor :Color_Green ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_Pyrotechnics .
+
+:Skill_AnatomicalKnowledge a :CombatSkill,
+        :Skill ;
+    rdfs:label "Анатомические знания"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/combat.js> ;
+    :belongsToTree :SkillTree_Combat ;
+    :effectText "Увеличивает урон арбалета на 10% / 20% / 30% от текущего урона серебряного меча." ;
+    :englishName "Anatomical Knowledge" ;
+    :gameId "sword_s26" ;
+    :hasColor :Color_Red ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_Counterattack,
+        :Skill_MaimingShot .
+
+:Skill_ClusterBombs a :AlchemySkill,
+        :Skill ;
+    rdfs:label "Кассетные бомбы"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/alchemy.js> ;
+    :belongsToTree :SkillTree_Alchemy ;
+    :effectText "Бомбы взрываются на 2 / 3 / 4 осколка; каждый осколок наносит 40% исходного урона бомбы." ;
+    :englishName "Cluster Bombs" ;
+    :gameId "alchemy_s11" ;
+    :hasColor :Color_Green ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 .
+
+:Skill_ColdBlood a :CombatSkill,
+        :Skill ;
+    rdfs:label "Холодная кровь"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/combat.js> ;
+    :belongsToTree :SkillTree_Combat ;
+    :effectText "Каждый болт, попавший в цель, приносит 0,3 / 0,6 / 1 очко адреналина." ;
+    :englishName "Cold Blood" ;
+    :gameId "sword_s34" ;
+    :hasColor :Color_Red ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_AnatomicalKnowledge,
+        :Skill_Resolve ;
+    :referencesStat :Stat_Adrenaline .
+
+:Skill_CripplingStrike a :CombatSkill,
+        :Skill ;
+    rdfs:label "Калечащий удар"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/combat.js> ;
+    :belongsToTree :SkillTree_Combat ;
+    :effectText "Критические попадания быстрыми атаками калечат врагов и увеличивают получаемый ими урон на 10% / 20% / 30%." ;
+    :englishName "Crippling Strike" ;
+    :gameId "sword_s29" ;
+    :hasColor :Color_Red ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_DeadlyPrecision,
+        :Skill_FloodofAnger .
+
+:Skill_CrushingBlow a :CombatSkill,
+        :Skill ;
+    rdfs:label "Сокрушающий удар"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/combat.js> ;
+    :belongsToTree :SkillTree_Combat ;
+    :effectText "Сильная атака с вероятностью 20% / 40% / 60% увеличивает урон следующих двух сильных атак на 50%." ;
+    :englishName "Crushing Blow" ;
+    :gameId "sword_s25" ;
+    :hasColor :Color_Red ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_Rend,
+        :Skill_SunderArmor .
+
+:Skill_DelayedRecovery a :AlchemySkill,
+        :Skill ;
+    rdfs:label "Отсроченное восстановление"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/alchemy.js> ;
+    :belongsToTree :SkillTree_Alchemy ;
+    :effectText "При токсичности выше 70% / 65% / 55% каждое выпитое зелье продлевает действие уже активных зелий на 5 секунд, но не выше их максимальной длительности." ;
+    :englishName "Delayed Recovery" ;
+    :gameId "alchemy_s3" ;
+    :hasColor :Color_Green ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_FastMetabolism,
+        :Skill_VolatileCompound ;
+    :referencesStat :Stat_Toxicity .
+
+:Skill_ElementalAttunement a :GeneralSkill,
+        :Skill ;
+    rdfs:label "Стихийная настройка"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/general.js> ;
+    :belongsToTree :SkillTree_General ;
+    :connectedToSkill :Skill_ElementofSurprise,
+        :Skill_Gourmand ;
+    :effectText "Увеличивает нефизический урон (огонь, мороз, силовое, магическое и ядовитое воздействие) на 3% / 6% / 9%." ;
+    :englishName "Elemental Attunement" ;
+    :gameId "perk_37" ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 .
+
+:Skill_ElementofSurprise a :GeneralSkill,
+        :Skill ;
+    rdfs:label "Элемент неожиданности"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/general.js> ;
+    :belongsToTree :SkillTree_General ;
+    :connectedToSkill :Skill_GriffinSchoolTechniques,
+        :Skill_ManticoreSchoolTechniques,
+        :Skill_ViperSchoolTechniques ;
+    :effectText "Попадание бомбой по врагу увеличивает урон Геральта в ближнем бою на 10% / 20% / 30% на 10 секунд." ;
+    :englishName "Element of Surprise" ;
+    :gameId "perk_44" ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 .
+
+:Skill_EndurePain a :AlchemySkill,
+        :Skill ;
+    rdfs:label "Терпение боли"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/alchemy.js> ;
+    :belongsToTree :SkillTree_Alchemy ;
+    :effectText "Увеличивает максимальную живучесть на 10% / 20% / 30%, если токсичность превышает безопасный порог." ;
+    :englishName "Endure Pain" ;
+    :gameId "alchemy_s20" ;
+    :hasColor :Color_Green ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_PoisonedBlades ;
+    :referencesStat :Stat_Toxicity .
+
+:Skill_Firestream a :SignSkill,
+        :Skill ;
+    rdfs:label "Огненный поток"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/signs.js> ;
+    :belongsToTree :SkillTree_Signs ;
+    :effectText "Выпускает непрерывный поток огня, наносящий урон врагам. На рангах 2 и 3 расход выносливости снижен соответственно на 25% и 50%." ;
+    :englishName "Firestream" ;
+    :gameId "magic_s28" ;
+    :hasColor :Color_Blue ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_Shockwave,
+        :Skill_SuperchargedGlyphs .
+
+:Skill_FleetFooted a :CombatSkill,
+        :Skill ;
+    rdfs:label "Быстроногость"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/combat.js> ;
+    :belongsToTree :SkillTree_Combat ;
+    :effectText "Уменьшает получаемый во время уклонения урон на 33% / 67% / 100%." ;
+    :englishName "Fleet-Footed" ;
+    :gameId "sword_s36" ;
+    :hasColor :Color_Red ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_Whirl .
+
+:Skill_Focus a :SignSkill,
+        :Skill ;
+    rdfs:label "Фокус"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/signs.js> ;
+    :belongsToTree :SkillTree_Signs ;
+    :effectText "Каждое очко адреналина увеличивает интенсивность Знаков на 10% / 20% / 30%." ;
+    :englishName "Focus" ;
+    :gameId "magic_s38" ;
+    :hasColor :Color_Blue ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_Aftershock ;
+    :referencesStat :Stat_Adrenaline .
+
+:Skill_HighTolerance a :AlchemySkill,
+        :Skill ;
+    rdfs:label "Высокая толерантность"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/alchemy.js> ;
+    :belongsToTree :SkillTree_Alchemy ;
+    :effectText "При токсичности 80% или выше Геральт получает урон в размере 150% от обычного урона врагов. Критический урон увеличивается на величину, равную 33% / 67% / 100% текущей токсичности." ;
+    :englishName "High Tolerance" ;
+    :gameId "alchemy_s24" ;
+    :hasColor :Color_Green ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_DebilitatingPoison,
+        :Skill_FastMetabolism ;
+    :referencesStat :Stat_Toxicity .
+
+:Skill_LightningReflexes a :CombatSkill,
+        :Skill ;
+    rdfs:label "Молниеносные рефлексы"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/combat.js> ;
+    :belongsToTree :SkillTree_Combat ;
+    :effectText "При прицеливании из арбалета время замедляется дополнительно на 30% / 60% / 90%. Урон попаданий в голову увеличивается на 250%. Шанс мгновенно убить цель составляет 5% / 10% / 15%." ;
+    :englishName "Lightning Reflexes" ;
+    :gameId "sword_s32" ;
+    :hasColor :Color_Red ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_Counterattack .
+
+:Skill_MagicTrap a :SignSkill,
+        :Skill ;
+    rdfs:label "Магическая ловушка"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/signs.js> ;
+    :belongsToTree :SkillTree_Signs ;
+    :effectText "Создаёт магический разряд, который наносит урон и замедляет врагов в радиусе 14 ярдов. На рангах 2 и 3 урон увеличивается соответственно на 25% и 50%." ;
+    :englishName "Magic Trap" ;
+    :gameId "magic_s3" ;
+    :hasColor :Color_Blue ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_Domination,
+        :Skill_Shockwave,
+        :Skill_SuperchargedGlyphs .
+
+:Skill_MaimingShot a :CombatSkill,
+        :Skill ;
+    rdfs:label "Калечащий выстрел"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/combat.js> ;
+    :belongsToTree :SkillTree_Combat ;
+    :effectText "После критического удара оружием или Знаком следующий выстрел из арбалета отключает особые способности монстров на 4 / 8 / 12 секунд." ;
+    :englishName "Maiming Shot" ;
+    :gameId "sword_s27" ;
+    :hasColor :Color_Red ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 .
+
+:Skill_ManticoreSchoolTechniques a :GeneralSkill,
+        :SchoolTechnique,
+        :Skill ;
+    rdfs:label "Техника школы Мантикоры"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/general.js> ;
+    :appliesToArmorClass :ArmorClass_Medium ;
+    :belongsToTree :SkillTree_General ;
+    :connectedToSkill :Skill_MetabolicControl ;
+    :effectText "Каждая часть средней брони увеличивает урон мечей на 2% / 4% / 6% и урон бомб на 2% / 4% / 6%." ;
+    :englishName "Manticore School Techniques" ;
+    :gameId "perk_27" ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill true ;
+    :isVerifiedInGame true ;
+    :maxRank 3 .
+
+:Skill_PotentSting a :AlchemySkill,
+        :Skill ;
+    rdfs:label "Сильное жало"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/alchemy.js> ;
+    :belongsToTree :SkillTree_Alchemy ;
+    :effectText "Отравленное оружие наносит дополнительно 5% / 10% / 15% урона; против целей, невосприимчивых к яду, дополнительный урон составляет 10% / 20% / 30%." ;
+    :englishName "Potent Sting" ;
+    :gameId "alchemy_s26" ;
+    :hasColor :Color_Green ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 .
+
+:Skill_ProtectiveCoating a :AlchemySkill,
+        :Skill ;
+    rdfs:label "Защитное покрытие"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/alchemy.js> ;
+    :belongsToTree :SkillTree_Alchemy ;
+    :effectText "Даёт 5% / 10% / 15% защиты от атак того типа монстров, против которых действует нанесённое масло." ;
+    :englishName "Protective Coating" ;
+    :gameId "alchemy_s5" ;
+    :hasColor :Color_Green ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :isVerifiedInGame true ;
+    :maxRank 3 ;
+    :opensSkill :Skill_TissueTransmutation,
+        :Skill_VolatileCompound .
+
+:Skill_Puppetmaster a :SignSkill,
+        :Skill ;
+    rdfs:label "Кукловод"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/signs.js> ;
+    :belongsToTree :SkillTree_Signs ;
+    :effectText "Выбранный враг на короткое время становится союзником и наносит на 20% / 40% / 60% больше урона." ;
+    :englishName "Puppetmaster" ;
+    :gameId "magic_s31" ;
+    :hasColor :Color_Blue ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_Domination .
+
+:Skill_RazorFocus a :CombatSkill,
+        :Skill ;
+    rdfs:label "Острая концентрация"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/combat.js> ;
+    :belongsToTree :SkillTree_Combat ;
+    :effectText "Даёт 1 очко адреналина при вступлении в бой. Увеличивает прирост адреналина от ударов оружием на 10% / 20% / 30%." ;
+    :englishName "Razor Focus" ;
+    :gameId "sword_s20" ;
+    :hasColor :Color_Red ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_Rend .
+
+:Skill_Resonance a :SignSkill,
+        :Skill ;
+    rdfs:label "Резонанс"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/signs.js> ;
+    :belongsToTree :SkillTree_Signs ;
+    :effectText "После применения Знака следующие три удара в ближнем бою наносят дополнительный урон в размере 10% / 20% / 30% интенсивности Знаков." ;
+    :englishName "Resonance" ;
+    :gameId "magic_s41" ;
+    :hasColor :Color_Blue ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :referencesStat :Stat_SignIntensity .
+
+:Skill_SideEffects a :AlchemySkill,
+        :Skill ;
+    rdfs:label "Побочные эффекты"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/alchemy.js> ;
+    :belongsToTree :SkillTree_Alchemy ;
+    :effectText "Выпитое зелье с вероятностью 33% / 67% / 100% активирует эффект ещё одного случайного зелья без увеличения токсичности. Одновременно может действовать только один такой дополнительный эффект." ;
+    :englishName "Side Effects" ;
+    :gameId "alchemy_s4" ;
+    :hasColor :Color_Green ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 .
+
+:Skill_Sidestep a :SignSkill,
+        :Skill ;
+    rdfs:label "Шаг в сторону"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/signs.js> ;
+    :belongsToTree :SkillTree_Signs ;
+    :effectText "После успешного уклонения или переката стоимость следующего применения Знака по выносливости уменьшается на 20% / 40% / 60%." ;
+    :englishName "Sidestep" ;
+    :gameId "magic_s39" ;
+    :hasColor :Color_Blue ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_Aftershock .
+
+:Skill_StrengthTraining a :CombatSkill,
+        :Skill ;
+    rdfs:label "Силовые тренировки"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/combat.js> ;
+    :belongsToTree :SkillTree_Combat ;
+    :effectText "Быстрые атаки увеличивают урон следующей сильной атаки на 15% / 30% / 45%." ;
+    :englishName "Strength Training" ;
+    :gameId "sword_s23" ;
+    :hasColor :Color_Red ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_CrushingBlow,
+        :Skill_ThreeStrikes .
+
+:Skill_SunderArmor a :CombatSkill,
+        :Skill ;
+    rdfs:label "Раскол брони"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/combat.js> ;
+    :belongsToTree :SkillTree_Combat ;
+    :effectText "Сильные атаки пробивают броню врага и снижают его сопротивление урону на 10%. Эффект суммируется до 1 / 2 / 3 раз." ;
+    :englishName "Sunder Armor" ;
+    :gameId "sword_s28" ;
+    :hasColor :Color_Red ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 .
+
+:Skill_ToxicShock a :AlchemySkill,
+        :Skill ;
+    rdfs:label "Токсичный шок"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/alchemy.js> ;
+    :belongsToTree :SkillTree_Alchemy ;
+    :effectText "Сильный удар по отравленному врагу расходует яд и наносит дополнительный урон ядом в размере 25% / 50% / 75% урона удара. Эффект может сработать не чаще одного раза в 5 секунд." ;
+    :englishName "Toxic Shock" ;
+    :gameId "alchemy_s23" ;
+    :hasColor :Color_Green ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_DebilitatingPoison,
+        :Skill_TissueTransmutation .
+
+:Skill_Whirl a :CombatSkill,
+        :Skill ;
+    rdfs:label "Вихрь"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/combat.js> ;
+    :belongsToTree :SkillTree_Combat ;
+    :effectText "Вращательная атака поражает всех врагов рядом с Геральтом. Поддержание атаки расходует выносливость и адреналин. На рангах 2 и 3 их расход уменьшается соответственно на 33% и 50%." ;
+    :englishName "Whirl" ;
+    :gameId "sword_s35" ;
+    :hasColor :Color_Red ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_Counterattack,
+        :Skill_CripplingStrike,
+        :Skill_Rend ;
+    :referencesStat :Stat_Adrenaline,
+        :Stat_Stamina .
+
+:DevelopmentElement a owl:Class ;
+    rdfs:label "Элемент системы развития"@ru ;
+    rdfs:comment "Игровой элемент, входящий в систему развития персонажа."@ru .
+
+:MutagenSize_Greater a :MutagenSize ;
+    rdfs:label "Большой"@ru ;
+    :sizeName "большой"@ru .
+
+:MutagenSize_Lesser a :MutagenSize ;
+    rdfs:label "Малый"@ru ;
+    :sizeName "малый"@ru .
+
+:MutagenSize_Normal a :MutagenSize ;
+    rdfs:label "Обычный"@ru ;
+    :sizeName "обычный"@ru .
+
+:MutationSystem a owl:Class ;
+    rdfs:label "Система мутаций"@ru ;
+    rdfs:comment "Система дополнения «Кровь и Вино», объединяющая исследуемые мутации и механизм открытия дополнительных слотов."@ru,
+        "Системный механизм дополнения «Кровь и Вино», который открывает дополнительные слоты способностей по мере исследования мутаций."@ru ;
+    rdfs:subClassOf :CharacterDevelopmentSystem .
+
+:Mutation_Bloodbath a :Mutation ;
+    rdfs:label "Кровавая баня"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/mutations.js> ;
+    :acceptsSkillColor :Color_Red ;
+    :effectText "Каждый смертельный удар мечом расчленяет противника или запускает добивание. Каждый удар оружием в ближнем бою увеличивает силу атаки на 5% до конца боя, максимум на 250%. Бонус теряется при получении урона, кроме урона от токсичности." ;
+    :englishName "Bloodbath" ;
+    :gameId "mutation3" ;
+    :requiresMutagenColor :Color_Red ;
+    :requiresMutation :Mutation_DeadlyCounter ;
+    :researchBlueMutagenCost 0 ;
+    :researchGreenMutagenCost 0 ;
+    :researchRedMutagenCost 3 ;
+    :researchSkillPointCost 3 .
+
+:Mutation_Euphoria a :Mutation ;
+    rdfs:label "Эйфория"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/mutations.js> ;
+    :acceptsSkillColor :Color_Green ;
+    :effectText "Каждая единица токсичности увеличивает урон мечей и интенсивность Знаков на 0,75%, максимум на 75%." ;
+    :englishName "Euphoria" ;
+    :gameId "mutation10" ;
+    :referencesStat :Stat_Toxicity ;
+    :requiresMutagenColor :Color_Green ;
+    :requiresMutation :Mutation_ToxicBlood ;
+    :researchBlueMutagenCost 0 ;
+    :researchGreenMutagenCost 3 ;
+    :researchRedMutagenCost 0 ;
+    :researchSkillPointCost 3 .
+
+:Mutation_PiercingCold a :Mutation ;
+    rdfs:label "Пронзающий холод"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/mutations.js> ;
+    :acceptsSkillColor :Color_Blue ;
+    :effectText "При применении Аарда появляется дополнительный шанс 30% заморозить врагов; этот шанс увеличивается с количеством доступных очков адреналина. Одновременно сбитые с ног и замороженные враги мгновенно погибают. Не замороженные враги получают дополнительно 1500 единиц урона." ;
+    :englishName "Piercing Cold" ;
+    :gameId "mutation6" ;
+    :referencesStat :Stat_Adrenaline ;
+    :requiresMutagenColor :Color_Blue ;
+    :requiresMutation :Mutation_MagicSensibilities ;
+    :researchBlueMutagenCost 3 ;
+    :researchGreenMutagenCost 0 ;
+    :researchRedMutagenCost 0 ;
+    :researchSkillPointCost 3 .
+
+:Skill_BearSchoolTechniques a :GeneralSkill,
+        :SchoolTechnique,
+        :Skill ;
+    rdfs:label "Техника школы Медведя"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/general.js> ;
+    :appliesToArmorClass :ArmorClass_Heavy ;
+    :belongsToTree :SkillTree_General ;
+    :connectedToSkill :Skill_Gourmand,
+        :Skill_SunandStars ;
+    :effectText "Каждая часть тяжёлой брони увеличивает максимальную живучесть на 2% / 4% / 6%, а урон сильных атак — на 2% / 4% / 6%." ;
+    :englishName "Bear School Techniques" ;
+    :gameId "perk_25" ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill true ;
+    :isVerifiedInGame true ;
+    :maxRank 3 .
+
+:Skill_Catalyst a :SignSkill,
+        :Skill ;
+    rdfs:label "Катализатор"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/signs.js> ;
+    :belongsToTree :SkillTree_Signs ;
+    :effectText "Увеличивает интенсивность Аарда и Игни на 30% / 60% / 90% против врагов, находящихся внутри Ирдена." ;
+    :englishName "Catalyst" ;
+    :gameId "magic_s35" ;
+    :hasColor :Color_Blue ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_ChainReaction,
+        :Skill_Focus ;
+    :referencesStat :Stat_SignIntensity .
+
+:Skill_ChainReaction a :SignSkill,
+        :Skill ;
+    rdfs:label "Цепная реакция"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/signs.js> ;
+    :belongsToTree :SkillTree_Signs ;
+    :effectText "Применение Знака увеличивает интенсивность следующего отличающегося от него Знака на 5% / 10% / 15%. Эффект суммируется до пяти раз." ;
+    :englishName "Chain Reaction" ;
+    :gameId "magic_s37" ;
+    :hasColor :Color_Blue ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_Aftershock ;
+    :referencesStat :Stat_SignIntensity .
+
+:Skill_DeadlyPrecision a :CombatSkill,
+        :Skill ;
+    rdfs:label "Смертельная точность"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/combat.js> ;
+    :belongsToTree :SkillTree_Combat ;
+    :effectText "Любая атака может подготовить мгновенно убивающую следующую сильную атаку. Враги, невосприимчивые к этому эффекту, вместо этого дают 0,1 / 0,2 / 0,3 очка адреналина." ;
+    :englishName "Deadly Precision" ;
+    :gameId "sword_s30" ;
+    :hasColor :Color_Red ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :referencesStat :Stat_Adrenaline .
+
+:Skill_DebilitatingPoison a :AlchemySkill,
+        :Skill ;
+    rdfs:label "Изнуряющий яд"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/alchemy.js> ;
+    :belongsToTree :SkillTree_Alchemy ;
+    :effectText "Отравленные цели наносят на 5% / 10% / 15% меньше урона." ;
+    :englishName "Debilitating Poison" ;
+    :gameId "alchemy_s22" ;
+    :hasColor :Color_Green ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_PotentSting .
+
+:Skill_FastMetabolism a :AlchemySkill,
+        :Skill ;
+    rdfs:label "Быстрый метаболизм"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/alchemy.js> ;
+    :belongsToTree :SkillTree_Alchemy ;
+    :effectText "Скорость снижения токсичности увеличивается на 1 / 2 / 3 единицы в секунду." ;
+    :englishName "Fast Metabolism" ;
+    :gameId "alchemy_s15" ;
+    :hasColor :Color_Green ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_SideEffects ;
+    :referencesStat :Stat_Toxicity .
+
+:Skill_FloodofAnger a :CombatSkill,
+        :Skill ;
+    rdfs:label "Поток гнева"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/combat.js> ;
+    :belongsToTree :SkillTree_Combat ;
+    :effectText "При применении Знака расходует 3 очка адреналина, чтобы применить Знак на максимальном уровне. Интенсивность Знаков увеличивается на 50% / 100% / 150%." ;
+    :englishName "Flood of Anger" ;
+    :gameId "sword_s19" ;
+    :hasColor :Color_Red ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :referencesStat :Stat_Adrenaline .
+
+:Skill_FortifySigns a :SignSkill,
+        :Skill ;
+    rdfs:label "Укрепление знаков"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/signs.js> ;
+    :belongsToTree :SkillTree_Signs ;
+    :effectText "Увеличивает длительность действия Ирдена, Квена и Аксия на 20% / 40% / 60%." ;
+    :englishName "Fortify Signs" ;
+    :gameId "magic_s36" ;
+    :hasColor :Color_Blue ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_ChainReaction,
+        :Skill_Sidestep .
+
+:Skill_Gourmand a :GeneralSkill,
+        :Skill ;
+    rdfs:label "Гурман"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/general.js> ;
+    :belongsToTree :SkillTree_General ;
+    :connectedToSkill :Skill_GriffinSchoolTechniques,
+        :Skill_StrongBack ;
+    :effectText "Употребление еды восстанавливает живучесть в течение 5 / 10 / 15 минут." ;
+    :englishName "Gourmand" ;
+    :gameId "perk_41" ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 .
+
+:Skill_MetabolicControl a :GeneralSkill,
+        :Skill ;
+    rdfs:label "Контроль метаболизма"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/general.js> ;
+    :belongsToTree :SkillTree_General ;
+    :connectedToSkill :Skill_Synergy,
+        :Skill_ViperSchoolTechniques ;
+    :effectText "Увеличивает максимальную токсичность на 10 / 20 / 30 единиц." ;
+    :englishName "Metabolic Control" ;
+    :gameId "perk_33" ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :referencesStat :Stat_Toxicity .
+
+:Skill_Resolve a :CombatSkill,
+        :Skill ;
+    rdfs:label "Решимость"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/combat.js> ;
+    :belongsToTree :SkillTree_Combat ;
+    :effectText "Уменьшает потерю очков адреналина при получении урона на 33% / 67% / 100%." ;
+    :englishName "Resolve" ;
+    :gameId "sword_s16" ;
+    :hasColor :Color_Red ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_LightningReflexes,
+        :Skill_Undying ;
+    :referencesStat :Stat_Adrenaline .
+
+:Skill_SunandStars a :GeneralSkill,
+        :Skill ;
+    rdfs:label "Солнце и звёзды"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/general.js> ;
+    :belongsToTree :SkillTree_General ;
+    :connectedToSkill :Skill_SurvivalInstinct,
+        :Skill_WolfSchoolTechniques ;
+    :effectText "Днём, вне боя, живучесть дополнительно восстанавливается на 10 / 20 / 30 единиц в секунду. Ночью, во время боя, выносливость дополнительно восстанавливается на 1 / 2 / 3 единицы в секунду." ;
+    :englishName "Sun and Stars" ;
+    :gameId "perk_38" ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 .
+
+:Skill_ThreeStrikes a :CombatSkill,
+        :Skill ;
+    rdfs:label "Три удара"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/combat.js> ;
+    :belongsToTree :SkillTree_Combat ;
+    :effectText "Третья быстрая или сильная атака с вероятностью 20% / 40% / 60% усиливает следующую атаку, если она относится к тому же типу, что и предыдущая." ;
+    :englishName "Three Strikes" ;
+    :gameId "sword_s24" ;
+    :hasColor :Color_Red ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_RazorFocus,
+        :Skill_Undying .
+
+:Skill_Undying a :CombatSkill,
+        :Skill ;
+    rdfs:label "Бессмертие"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/combat.js> ;
+    :belongsToTree :SkillTree_Combat ;
+    :effectText "Когда живучесть достигает 0, расходует очки адреналина и восстанавливает 10% живучести за каждое очко. На рангах 2 и 3 восстановление дополнительно увеличивается соответственно на 33% и 67%. Эффект может сработать один раз в 30 секунд." ;
+    :englishName "Undying" ;
+    :gameId "sword_s18" ;
+    :hasColor :Color_Red ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_FleetFooted ;
+    :referencesStat :Stat_Adrenaline,
+        :Stat_Vitality .
+
+:Skill_VolatileCompound a :AlchemySkill,
+        :Skill ;
+    rdfs:label "Летучий состав"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/alchemy.js> ;
+    :belongsToTree :SkillTree_Alchemy ;
+    :effectText "Урон бомб увеличивается на 0,1% / 0,2% / 0,3% за каждую единицу токсичности." ;
+    :englishName "Volatile Compound" ;
+    :gameId "alchemy_s25" ;
+    :hasColor :Color_Green ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_ClusterBombs ;
+    :referencesStat :Stat_Toxicity .
+
+:Skill_WolfSchoolTechniques a :GeneralSkill,
+        :SchoolTechnique,
+        :Skill ;
+    rdfs:label "Техника школы Волка"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/general.js> ;
+    :appliesToArmorClass :ArmorClass_Medium ;
+    :belongsToTree :SkillTree_General ;
+    :effectText "Каждая часть средней брони увеличивает урон оружия на 2% / 4% / 6% и интенсивность Знаков на 2% / 4% / 6%." ;
+    :englishName "Wolf School Techniques" ;
+    :gameId "perk_26" ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill true ;
+    :isVerifiedInGame true ;
+    :maxRank 3 .
+
+:Stat_AttackPower a :Stat ;
+    rdfs:label "Сила атаки"@ru ;
+    :englishName "Attack power" .
+
+:Stat_Stamina a :Stat ;
+    rdfs:label "Выносливость"@ru ;
+    :englishName "Stamina" .
+
+:ArmorClass a owl:Class ;
+    rdfs:label "Класс брони"@ru ;
+    rdfs:comment "Категория брони по весу: лёгкая, средняя или тяжёлая. Техники школ применяются по классу брони, а не по названию конкретного комплекта."@ru .
+
+:ArmorClass_Medium a :ArmorClass ;
+    rdfs:label "Средняя броня"@ru ;
+    :englishName "Medium Armor" .
+
+:Skill_Aftershock a :SignSkill,
+        :Skill ;
+    rdfs:label "Афтершок"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/signs.js> ;
+    :belongsToTree :SkillTree_Signs ;
+    :effectText "Применение любого Знака наносит магический урон противникам в небольшом радиусе. Урон увеличивается с уровнем навыка и интенсивностью Знаков." ;
+    :englishName "Aftershock" ;
+    :gameId "magic_s40" ;
+    :hasColor :Color_Blue ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_Resonance .
+
+:Skill_CatSchoolTechniques a :GeneralSkill,
+        :SchoolTechnique,
+        :Skill ;
+    rdfs:label "Техника школы Кота"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/general.js> ;
+    :appliesToArmorClass :ArmorClass_Light ;
+    :belongsToTree :SkillTree_General ;
+    :connectedToSkill :Skill_SunandStars ;
+    :effectText "Каждая часть лёгкой брони увеличивает критический урон на 8% / 16% / 24%, а урон быстрых атак — на 2% / 4% / 6%." ;
+    :englishName "Cat School Techniques" ;
+    :gameId "perk_23" ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill true ;
+    :isVerifiedInGame true ;
+    :maxRank 3 .
+
+:Skill_Counterattack a :CombatSkill,
+        :Skill ;
+    rdfs:label "Контратака"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/combat.js> ;
+    :belongsToTree :SkillTree_Combat ;
+    :effectText "После успешной контратаки или уклонения следующая атака наносит на 33% / 67% / 100% больше урона. Урон от арбалета умножается на 2." ;
+    :englishName "Counterattack" ;
+    :gameId "sword_s31" ;
+    :hasColor :Color_Red ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_FloodofAnger .
+
+:Skill_Domination a :SignSkill,
+        :Skill ;
+    rdfs:label "Доминирование"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/signs.js> ;
+    :belongsToTree :SkillTree_Signs ;
+    :effectText "Аксий может одновременно воздействовать на две цели. На ранге 1 эффект на 50% слабее, на ранге 2 — на 25% слабее; на ранге 3 штрафа нет." ;
+    :englishName "Domination" ;
+    :gameId "magic_s19" ;
+    :hasColor :Color_Blue ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_FortifySigns .
+
+:Skill_GriffinSchoolTechniques a :GeneralSkill,
+        :SchoolTechnique,
+        :Skill ;
+    rdfs:label "Техника школы Грифона"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/general.js> ;
+    :appliesToArmorClass :ArmorClass_Medium ;
+    :belongsToTree :SkillTree_General ;
+    :connectedToSkill :Skill_MetabolicControl ;
+    :effectText "Каждая часть средней брони увеличивает интенсивность Знаков на 2% / 4% / 6% и регенерацию выносливости на 0,2 / 0,4 / 0,6 единицы в секунду." ;
+    :englishName "Griffin School Techniques" ;
+    :gameId "perk_24" ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill true ;
+    :isVerifiedInGame true ;
+    :maxRank 3 .
+
+:Skill_HunterInstinct a :AlchemySkill,
+        :Skill ;
+    rdfs:label "Инстинкт охотника"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/alchemy.js> ;
+    :belongsToTree :SkillTree_Alchemy ;
+    :effectText "Когда очки адреналина достигают максимума, критический урон по выбранному типу врага увеличивается на 20% / 40% / 60%, если на клинок нанесено подходящее масло." ;
+    :englishName "Hunter Instinct" ;
+    :gameId "alchemy_s27" ;
+    :hasColor :Color_Green ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_AcquiredTolerance ;
+    :referencesStat :Stat_Adrenaline .
+
+:Skill_PoisonedBlades a :AlchemySkill,
+        :Skill ;
+    rdfs:label "Отравленные клинки"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/alchemy.js> ;
+    :belongsToTree :SkillTree_Alchemy ;
+    :effectText "Масло на клинке с вероятностью 5% / 10% / 15% отравляет цель." ;
+    :englishName "Poisoned Blades" ;
+    :gameId "alchemy_s12" ;
+    :hasColor :Color_Green ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_ToxicShock .
+
+:Skill_Pyrotechnics a :AlchemySkill,
+        :Skill ;
+    rdfs:label "Пиротехника"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/alchemy.js> ;
+    :belongsToTree :SkillTree_Alchemy ;
+    :effectText "Все бомбы, включая те, что обычно не наносят урон, дополнительно наносят 50 / 100 / 150 единиц урона." ;
+    :englishName "Pyrotechnics" ;
+    :gameId "alchemy_s10" ;
+    :hasColor :Color_Green ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_ProtectiveCoating .
+
+:Skill_Rend a :CombatSkill,
+        :Skill ;
+    rdfs:label "Разрыв"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/combat.js> ;
+    :belongsToTree :SkillTree_Combat ;
+    :effectText "Наносит дополнительный урон пропорционально потраченной выносливости и игнорирует защиту врага. При попадании очки адреналина увеличивают общий урон на 10% / 20% / 30% за каждое очко." ;
+    :englishName "Rend" ;
+    :gameId "sword_s2" ;
+    :hasColor :Color_Red ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_DeadlyPrecision ;
+    :referencesStat :Stat_Adrenaline,
+        :Stat_Stamina .
+
+:Skill_Shockwave a :SignSkill,
+        :Skill ;
+    rdfs:label "Ударная волна"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/signs.js> ;
+    :belongsToTree :SkillTree_Signs ;
+    :effectText "Увеличивает урон Аарда на величину, равную 1% / 2% / 3% текущей живучести." ;
+    :englishName "Shockwave" ;
+    :gameId "magic_s33" ;
+    :hasColor :Color_Blue ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_Catalyst ;
+    :referencesStat :Stat_Vitality .
+
+:Skill_StrongBack a :GeneralSkill,
+        :Skill ;
+    rdfs:label "Крепкая спина"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/general.js> ;
+    :belongsToTree :SkillTree_General ;
+    :effectText "Увеличивает максимальный переносимый вес на 20 / 40 / 60 единиц." ;
+    :englishName "Strong Back" ;
+    :gameId "perk_35" ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 .
+
+:Skill_SuperchargedGlyphs a :SignSkill,
+        :Skill ;
+    rdfs:label "Перезаряженные глифы"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/signs.js> ;
+    :belongsToTree :SkillTree_Signs ;
+    :effectText "Враги под действием Ирдена теряют 10 / 20 / 30 единиц живучести или сущности в секунду. Урон зависит от уровня врага и интенсивности Знаков." ;
+    :englishName "Supercharged Glyphs" ;
+    :gameId "magic_s11" ;
+    :hasColor :Color_Blue ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_Catalyst,
+        :Skill_FortifySigns ;
+    :referencesStat :Stat_SignIntensity .
+
+:Skill_SurvivalInstinct a :GeneralSkill,
+        :Skill ;
+    rdfs:label "Инстинкт выживания"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/general.js> ;
+    :belongsToTree :SkillTree_General ;
+    :effectText "Увеличивает максимальную живучесть на 8% / 16% / 24%." ;
+    :englishName "Survival Instinct" ;
+    :gameId "perk_30" ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 .
+
+:Skill_Synergy a :GeneralSkill,
+        :Skill ;
+    rdfs:label "Синергия"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/general.js> ;
+    :belongsToTree :SkillTree_General ;
+    :effectText "Увеличивает бонусы мутагенов, установленных в слоты мутагенов, на 10% / 20% / 30%." ;
+    :englishName "Synergy" ;
+    :gameId "perk_43" ;
+    :hasMaximumRank :SkillRank_3 ;
+    :increasesMutagenBonus :Mutagen_Bluemutagen,
+        :Mutagen_Greaterbluemutagen,
+        :Mutagen_Greatergreenmutagen,
+        :Mutagen_Greaterredmutagen,
+        :Mutagen_Greenmutagen,
+        :Mutagen_Lesserbluemutagen,
+        :Mutagen_Lessergreenmutagen,
+        :Mutagen_Lesserredmutagen,
+        :Mutagen_Redmutagen ;
+    :isRootSkill false ;
+    :maxRank 3 .
+
+:Skill_TissueTransmutation a :AlchemySkill,
+        :Skill ;
+    rdfs:label "Трансмутация тканей"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/alchemy.js> ;
+    :belongsToTree :SkillTree_Alchemy ;
+    :effectText "Отвары увеличивают максимальную живучесть на 300 / 600 / 900 единиц на время своего действия." ;
+    :englishName "Tissue Transmutation" ;
+    :gameId "alchemy_s13" ;
+    :hasColor :Color_Green ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill false ;
+    :maxRank 3 ;
+    :opensSkill :Skill_DelayedRecovery,
+        :Skill_HighTolerance .
+
+:MutagenSize a owl:Class ;
+    rdfs:label "Размер мутагена"@ru ;
+    rdfs:comment "Размер мутагена — независимая характеристика: малый, обычный или большой."@ru .
+
+:SkillRank a owl:Class ;
+    rdfs:label "Ранг навыка"@ru ;
+    rdfs:comment "Один из доступных уровней прокачки навыка. В этой модели ранги представлены отдельными значениями."@ru .
+
+:Skill_ViperSchoolTechniques a :GeneralSkill,
+        :SchoolTechnique,
+        :Skill ;
+    rdfs:label "Техника школы Змеи"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js>,
+        <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/general.js> ;
+    :appliesToArmorClass :ArmorClass_Medium ;
+    :belongsToTree :SkillTree_General ;
+    :effectText "Каждая часть средней брони увеличивает максимальную живучесть на 2% / 4% / 6% и урон ядом на 2% / 4% / 6%." ;
+    :englishName "Viper School Techniques" ;
+    :gameId "perk_28" ;
+    :hasMaximumRank :SkillRank_3 ;
+    :isRootSkill true ;
+    :isVerifiedInGame true ;
+    :maxRank 3 .
+
+:Color a owl:Class ;
+    rdfs:label "Цвет"@ru ;
+    rdfs:comment "Игровая цветовая категория навыков, мутагенов и дополнительных слотов мутаций: красный, синий или зелёный."@ru .
+
+:SchoolTechnique a owl:Class ;
+    rdfs:label "Техника ведьмачьей школы"@ru ;
+    rdfs:comment "Навык общей ветки, эффект которого зависит от ношения брони соответствующего класса."@ru ;
+    rdfs:subClassOf :GeneralSkill .
+
+:Stat_Vitality a :Stat ;
+    rdfs:label "Живучесть"@ru ;
+    :englishName "Vitality" .
+
+:MutagenSlot a owl:Class ;
+    rdfs:label "Слот мутагена"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/rules.js> ;
+    rdfs:comment "Один из четырёх слотов мутагенов. Порог открытия задан общим числом полученных очков навыков."@ru ;
+    rdfs:subClassOf :CharacterPanelSlot .
+
+:MutationProgressionStage a owl:Class ;
+    rdfs:label "Этап развития системы мутаций"@ru ;
+    rdfs:comment "Один из четырёх этапов «Усиленных синапсов», каждый из которых открывает отдельный дополнительный слот."@ru .
+
+:MutationSlotUnlockMechanism a owl:Class ;
+    rdfs:label "Механизм открытия дополнительных слотов"@ru ;
+    rdfs:comment "Механизм «Усиленные синапсы»: исследование мутаций повышает его этап и открывает дополнительные слоты."@ru .
+
+:Stat_SignIntensity a :Stat ;
+    rdfs:label "Интенсивность Знаков"@ru ;
+    :englishName "Sign intensity" .
+
+:ExtraAbilitySlot a owl:Class ;
+    rdfs:label "Дополнительный слот способности"@ru ;
+    rdfs:comment "Слот, который открывается этапом системы «Усиленные синапсы». Устанавливаемая способность должна соответствовать цвету активной мутации."@ru ;
+    rdfs:subClassOf :AbilitySlot .
+
+:Stat a owl:Class ;
+    rdfs:label "Характеристика"@ru ;
+    rdfs:comment "Игровая характеристика, прямо упоминаемая в эффектах или бонусах дерева развития."@ru .
+
+:Stat_Toxicity a :Stat ;
+    rdfs:label "Токсичность"@ru ;
+    :englishName "Toxicity" .
+
+:SkillTree a owl:Class ;
+    rdfs:label "Ветка навыков"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/combat.js> ;
+    rdfs:comment "Одна из четырёх веток дерева развития: Бой, Знаки, Алхимия или Общие."@ru ;
+    rdfs:subClassOf :DevelopmentElement .
+
+:SkillSlot a owl:Class ;
+    rdfs:label "Слот навыка"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/rules.js> ;
+    rdfs:comment "Один из двенадцати обычных слотов для навыков. Порог открытия задан общим числом полученных очков навыков."@ru ;
+    rdfs:subClassOf :AbilitySlot ;
+    owl:disjointWith :ExtraAbilitySlot .
+
+:Stat_Adrenaline a :Stat ;
+    rdfs:label "Адреналин"@ru ;
+    :englishName "Adrenaline" .
+
+:Mutagen a owl:Class ;
+    rdfs:label "Мутаген"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/mutagens.js> ;
+    rdfs:comment "Один из девяти цветных мутагенов для четырёх игровых слотов: три цвета и три размера. Монстр-мутагены не включены."@ru .
+
+:CombatSkill a owl:Class ;
+    rdfs:label "Боевой навык"@ru ;
+    rdfs:comment "Навык, относящийся к ветке «Бой»."@ru ;
+    rdfs:subClassOf :Skill ;
+    owl:disjointWith :AlchemySkill,
+        :GeneralSkill,
+        :SignSkill .
+
+:SignSkill a owl:Class ;
+    rdfs:label "Навык Знаков"@ru ;
+    rdfs:comment "Навык, относящийся к ветке «Знаки»."@ru ;
+    rdfs:subClassOf :Skill ;
+    owl:disjointWith :AlchemySkill,
+        :GeneralSkill .
+
+:SkillTree_General a :SkillTree ;
+    rdfs:label "Общие"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/general.js> ;
+    :boostsStat :Stat_Vitality ;
+    :englishName "General" ;
+    :hasSkill :Skill_AdrenalineBurst,
+        :Skill_AdvancedPyrotechnics,
+        :Skill_AngerManagement,
+        :Skill_AttackistheBestDefense,
+        :Skill_BattleFrenzy,
+        :Skill_BearSchoolTechniques,
+        :Skill_CatSchoolTechniques,
+        :Skill_ElementalAttunement,
+        :Skill_ElementofSurprise,
+        :Skill_Gourmand,
+        :Skill_GriffinSchoolTechniques,
+        :Skill_ManticoreSchoolTechniques,
+        :Skill_MetabolicBoost,
+        :Skill_MetabolicControl,
+        :Skill_StrongBack,
+        :Skill_SunandStars,
+        :Skill_SurvivalInstinct,
+        :Skill_Synergy,
+        :Skill_ViperSchoolTechniques,
+        :Skill_WolfSchoolTechniques ;
+    :passiveDescription "Прирост живучести за ранг" ;
+    :passiveUnit "%" ;
+    :passiveValuePerRank 1.0 ;
+    rdfs:comment "Пассивный бонус начисляется за каждый ранг навыка этой ветки, помещённого в слот; неустановленные навыки бонуса не дают."@ru .
+
+:AlchemySkill a owl:Class ;
+    rdfs:label "Алхимический навык"@ru ;
+    rdfs:comment "Навык, относящийся к ветке «Алхимия»."@ru ;
+    rdfs:subClassOf :Skill ;
+    owl:disjointWith :GeneralSkill .
+
+:Mutation a owl:Class ;
+    rdfs:label "Мутация"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/mutations.js> ;
+    rdfs:comment "Одна из двенадцати исследуемых мутаций дополнения «Кровь и Вино». Это игровые мутации, а не условные категории калькулятора."@ru ;
+    rdfs:subClassOf :DevelopmentElement .
+
+:GeneralSkill a owl:Class ;
+    rdfs:label "Общий навык"@ru ;
+    rdfs:comment "Навык, относящийся к ветке «Общие»."@ru ;
+    rdfs:subClassOf :Skill .
+
+:SkillTree_Alchemy a :SkillTree ;
+    rdfs:label "Алхимия"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/alchemy.js> ;
+    :boostsStat :Stat_BombDamage,
+        :Stat_PotionDuration ;
+    :englishName "Alchemy" ;
+    :hasColor :Color_Green ;
+    :hasSkill :Skill_AcquiredTolerance,
+        :Skill_Adaptability,
+        :Skill_ClusterBombs,
+        :Skill_DebilitatingPoison,
+        :Skill_DelayedRecovery,
+        :Skill_Efficiency,
+        :Skill_EndurePain,
+        :Skill_FastMetabolism,
+        :Skill_Frenzy,
+        :Skill_HighTolerance,
+        :Skill_HunterInstinct,
+        :Skill_PoisonedBlades,
+        :Skill_PotentSting,
+        :Skill_ProtectiveCoating,
+        :Skill_Pyrotechnics,
+        :Skill_Refreshment,
+        :Skill_SideEffects,
+        :Skill_TissueTransmutation,
+        :Skill_ToxicShock,
+        :Skill_VolatileCompound ;
+    :passiveDescription "Длительность зелий и урон бомб за ранг" ;
+    :passiveUnit "%" ;
+    :passiveValuePerRank 2.0 ;
+    rdfs:comment "Пассивный бонус начисляется за каждый ранг навыка этой ветки, помещённого в слот; неустановленные навыки бонуса не дают."@ru .
+
+:SkillTree_Combat a :SkillTree ;
+    rdfs:label "Бой"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/combat.js> ;
+    :boostsStat :Stat_Adrenaline ;
+    :englishName "Combat" ;
+    :hasColor :Color_Red ;
+    :hasSkill :Skill_AnatomicalKnowledge,
+        :Skill_ArrowDeflection,
+        :Skill_ColdBlood,
+        :Skill_Counterattack,
+        :Skill_CripplingStrike,
+        :Skill_CrushingBlow,
+        :Skill_DeadlyPrecision,
+        :Skill_FleetFooted,
+        :Skill_FloodofAnger,
+        :Skill_LightningReflexes,
+        :Skill_MaimingShot,
+        :Skill_MuscleMemory,
+        :Skill_RazorFocus,
+        :Skill_Rend,
+        :Skill_Resolve,
+        :Skill_StrengthTraining,
+        :Skill_SunderArmor,
+        :Skill_ThreeStrikes,
+        :Skill_Undying,
+        :Skill_Whirl ;
+    :passiveDescription "Прирост адреналина за ранг" ;
+    :passiveUnit "%" ;
+    :passiveValuePerRank 1.0 ;
+    rdfs:comment "Пассивный бонус начисляется за каждый ранг навыка этой ветки, помещённого в слот; неустановленные навыки бонуса не дают."@ru .
+
+:SkillTree_Signs a :SkillTree ;
+    rdfs:label "Знаки"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/trees/signs.js> ;
+    :boostsStat :Stat_StaminaRegeneration ;
+    :englishName "Signs" ;
+    :hasColor :Color_Blue ;
+    :hasSkill :Skill_AardSweep,
+        :Skill_ActiveShield,
+        :Skill_Aftershock,
+        :Skill_Catalyst,
+        :Skill_ChainReaction,
+        :Skill_Delusion,
+        :Skill_Domination,
+        :Skill_ExplodingShield,
+        :Skill_FarReachingAard,
+        :Skill_Firestream,
+        :Skill_Focus,
+        :Skill_FortifySigns,
+        :Skill_MagicTrap,
+        :Skill_MeltArmor,
+        :Skill_Puppetmaster,
+        :Skill_Resonance,
+        :Skill_Shockwave,
+        :Skill_Sidestep,
+        :Skill_SuperchargedGlyphs,
+        :Skill_SustainedGlyphs ;
+    :passiveDescription "Регенерация выносливости в бою за ранг" ;
+    :passiveUnit "/s" ;
+    :passiveValuePerRank 0.5 ;
+    rdfs:comment "Пассивный бонус начисляется за каждый ранг навыка этой ветки, помещённого в слот; неустановленные навыки бонуса не дают."@ru .
+
+:Color_Blue a :Color ;
+    rdfs:label "Синий"@ru ;
+    :englishName "Blue" .
+
+:Color_Green a :Color ;
+    rdfs:label "Зелёный"@ru ;
+    :englishName "Green" .
+
+:Color_Red a :Color ;
+    rdfs:label "Красный"@ru ;
+    :englishName "Red" .
+
+:SkillRank_3 a :SkillRank ;
+    rdfs:label "Третий ранг"@ru ;
+    :rankNumber 3 .
+
+:Skill a owl:Class ;
+    rdfs:label "Навык"@ru ;
+    dcterms:source <https://raw.githubusercontent.com/Panglot/witcher-remastered-calculator/main/public/data/skillText.js> ;
+    rdfs:comment "Игровой навык с тремя рангами, относящийся к одной ветке. Его связь с другими навыками отражает линии открытия в дереве."@ru ;
+    rdfs:subClassOf :DevelopmentElement .
+
+[] a owl:Class ;
+    owl:unionOf ( :Skill :Mutation ) .
+
+_:n050c352edc2949ca8553fab5337c3a34b15 rdf:first :Skill ;
+    rdf:rest ( :Mutation ) .
+
+_:n050c352edc2949ca8553fab5337c3a34b4 a owl:Class ;
+    owl:unionOf _:n050c352edc2949ca8553fab5337c3a34b15 .
+
